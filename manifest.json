@@ -1,0 +1,25 @@
+{
+  "name": "Sanket 2027 \u2014 Kyoto 12-Week Year",
+  "short_name": "2027 Plan",
+  "description": "Personalized 2027 12-Week Year planner for Clyra Solutions, body recomposition, habits & reflection.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#F6F4EE",
+  "theme_color": "#52735B",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}

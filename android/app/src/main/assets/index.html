@@ -1,0 +1,2527 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2027 — Sanket's Kyoto Minimal 12-Week Year Planner</title>
+  <style>
+    :root {
+      /* Calm Kyoto Minimal — Light (Washi Paper) */
+      --bg: #F6F4EE;
+      --bg-subtle: #EFECE3;
+      --surface: #FCFBF8;
+      --surface-hover: #F4F1E8;
+      --border: #E4DFD3;
+      --border-strong: #CFC8B8;
+      --ink: #232825;
+      --ink-muted: #5F6660;
+      --ink-faint: #8C928C;
+      --sage: #52735B;
+      --sage-soft: #E6EFE8;
+      --indigo: #3B526E;
+      --indigo-soft: #E6EDF4;
+      --persimmon: #B86B4B;
+      --persimmon-soft: #F6EAE4;
+      --gold: #A38645;
+      --gold-soft: #F5EFE0;
+      --shadow-sm: 0 1px 3px rgba(35, 40, 37, 0.04);
+      --shadow-md: 0 8px 24px rgba(35, 40, 37, 0.06);
+      --radius: 16px;
+      --radius-sm: 10px;
+      --font-serif: 'Iowan Old Style', 'Palatino Linotype', 'Book Antiqua', Georgia, 'Times New Roman', serif;
+      --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial, sans-serif;
+      --font-mono: 'SF Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      --grad-wash: radial-gradient(circle at 12% 8%, rgba(82, 115, 91, 0.09), transparent 42%),
+                   radial-gradient(circle at 88% 12%, rgba(59, 82, 110, 0.08), transparent 45%);
+    }
+
+    [data-theme="dark"] {
+      /* Calm Kyoto Minimal — Dark (Night Sumi Ink) */
+      --bg: #131614;
+      --bg-subtle: #1A1E1C;
+      --surface: #1D221F;
+      --surface-hover: #252B28;
+      --border: #2C332F;
+      --border-strong: #3E4742;
+      --ink: #ECE9E0;
+      --ink-muted: #A3ACA5;
+      --ink-faint: #707872;
+      --sage: #7DA687;
+      --sage-soft: rgba(125, 166, 135, 0.16);
+      --indigo: #7C9EC4;
+      --indigo-soft: rgba(124, 158, 196, 0.16);
+      --persimmon: #D98B6B;
+      --persimmon-soft: rgba(217, 139, 107, 0.16);
+      --gold: #CBAE6D;
+      --gold-soft: rgba(203, 174, 109, 0.16);
+      --shadow-sm: 0 1px 4px rgba(0, 0, 0, 0.28);
+      --shadow-md: 0 10px 30px rgba(0, 0, 0, 0.35);
+      --grad-wash: radial-gradient(circle at 12% 8%, rgba(125, 166, 135, 0.08), transparent 42%),
+                   radial-gradient(circle at 88% 12%, rgba(124, 158, 196, 0.08), transparent 45%);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: var(--font-sans);
+      background-color: var(--bg);
+      background-image: var(--grad-wash);
+      background-attachment: fixed;
+      color: var(--ink);
+      line-height: 1.55;
+      min-height: 100vh;
+      transition: background-color 0.3s ease, color 0.3s ease;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    h1, h2, h3, .serif {
+      font-family: var(--font-serif);
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+
+    .mono { font-family: var(--font-mono); font-variant-numeric: tabular-nums; }
+
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      position: sticky;
+      top: 0;
+      height: 100vh;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      padding: 28px 18px 20px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      z-index: 40;
+      transition: background-color 0.3s ease, border-color 0.3s ease;
+    }
+
+    .brand-lockup {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 0 10px 22px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 20px;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 1.35rem;
+      font-weight: 700;
+      line-height: 1.1;
+      color: var(--ink);
+    }
+
+    .brand-sub {
+      font-size: 0.7rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: var(--ink-muted);
+      margin-top: 2px;
+    }
+
+    .nav-list { display: flex; flex-direction: column; gap: 4px; }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      padding: 11px 14px;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.9rem;
+      font-weight: 500;
+      cursor: pointer;
+      text-align: left;
+      transition: all 0.2s ease;
+    }
+
+    .nav-btn:hover { background: var(--surface-hover); color: var(--ink); }
+
+    .nav-btn.active {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: rgba(82, 115, 91, 0.22);
+      font-weight: 600;
+    }
+
+    .nav-btn svg { width: 18px; height: 18px; flex-shrink: 0; stroke-width: 1.8; }
+
+    .sidebar-footer {
+      border-top: 1px solid var(--border);
+      padding-top: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .mode-pill-row { display: flex; flex-direction: column; gap: 8px; }
+
+    .toggle-chip {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 8px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-size: 0.78rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+
+    .toggle-chip:hover { border-color: var(--border-strong); }
+    .toggle-chip.active-sage { background: var(--sage-soft); border-color: var(--sage); color: var(--sage); }
+    .toggle-chip.active-indigo { background: var(--indigo-soft); border-color: var(--indigo); color: var(--indigo); }
+    .toggle-chip.active-persimmon { background: var(--persimmon-soft); border-color: var(--persimmon); color: var(--persimmon); }
+
+    .switch-dot {
+      width: 28px;
+      height: 16px;
+      border-radius: 999px;
+      background: var(--border-strong);
+      position: relative;
+      transition: background 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch-dot::after {
+      content: '';
+      position: absolute;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: var(--surface);
+      top: 2px;
+      left: 2px;
+      transition: transform 0.2s ease;
+    }
+
+    .toggle-chip.on .switch-dot { background: currentColor; }
+    .toggle-chip.on .switch-dot::after { transform: translateX(12px); }
+
+    .util-row { display: flex; gap: 6px; }
+
+    .icon-btn {
+      flex: 1;
+      padding: 7px 8px;
+      border-radius: 9px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+      font-size: 0.74rem;
+      font-weight: 500;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+      transition: all 0.2s ease;
+    }
+
+    .icon-btn:hover { background: var(--surface-hover); color: var(--ink); border-color: var(--border-strong); }
+
+    .main-area {
+      padding: 32px 40px 64px;
+      max-width: 1260px;
+      width: 100%;
+      margin: 0 auto;
+    }
+
+    .topbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      margin-bottom: 28px;
+      padding-bottom: 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .page-kicker {
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.14em;
+      color: var(--sage);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .page-title { font-size: 2.15rem; line-height: 1.12; color: var(--ink); }
+    .page-sub { color: var(--ink-muted); font-size: 0.92rem; margin-top: 6px; }
+
+    .status-badges { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 0.74rem;
+      font-weight: 600;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink-muted);
+    }
+
+    .badge-sage { background: var(--sage-soft); color: var(--sage); border-color: transparent; }
+    .badge-indigo { background: var(--indigo-soft); color: var(--indigo); border-color: transparent; }
+    .badge-persimmon { background: var(--persimmon-soft); color: var(--persimmon); border-color: transparent; }
+    .badge-gold { background: var(--gold-soft); color: var(--gold); border-color: transparent; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+    .grid-12 { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 22px; }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 22px 24px;
+      box-shadow: var(--shadow-sm);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+
+    .card:hover { border-color: var(--border-strong); box-shadow: var(--shadow-md); }
+
+    .card-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .card-title { font-family: var(--font-serif); font-size: 1.32rem; line-height: 1.22; color: var(--ink); }
+    .card-desc { font-size: 0.82rem; color: var(--ink-muted); margin-top: 3px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 15px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .btn:hover { background: var(--surface-hover); border-color: var(--border-strong); }
+    .btn-primary { background: var(--sage); color: #FCFBF8; border-color: var(--sage); }
+    .btn-primary:hover { filter: brightness(1.07); background: var(--sage); color: #FCFBF8; }
+    .btn-indigo { background: var(--indigo); color: #FCFBF8; border-color: var(--indigo); }
+    .btn-indigo:hover { filter: brightness(1.08); background: var(--indigo); }
+    .btn-sm { padding: 5px 10px; font-size: 0.76rem; border-radius: 8px; }
+    .btn-ghost { background: transparent; border-color: transparent; color: var(--ink-muted); }
+    .btn-ghost:hover { background: var(--surface-hover); color: var(--ink); }
+
+    input[type="text"], input[type="number"], select, textarea {
+      width: 100%;
+      padding: 9px 12px;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      font-size: 0.86rem;
+      transition: border-color 0.2s ease;
+    }
+
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--sage); }
+    textarea { resize: vertical; min-height: 82px; line-height: 1.5; }
+
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 5px;
+      border-radius: 999px;
+      background: var(--border);
+      outline: none;
+    }
+
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 15px;
+      height: 15px;
+      border-radius: 50%;
+      background: var(--sage);
+      cursor: pointer;
+      border: 2px solid var(--surface);
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .progress-track {
+      width: 100%;
+      height: 9px;
+      border-radius: 999px;
+      background: var(--bg-subtle);
+      overflow: hidden;
+      position: relative;
+    }
+
+    .progress-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--sage), var(--indigo));
+      transition: width 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .progress-fill.persimmon { background: linear-gradient(90deg, var(--persimmon), var(--gold)); }
+    .progress-fill.indigo { background: linear-gradient(90deg, var(--indigo), var(--sage)); }
+
+    .tab-panel { display: none; animation: fadeIn 0.28s ease; }
+    .tab-panel.active { display: block; }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(6px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .subtabs {
+      display: inline-flex;
+      gap: 4px;
+      padding: 4px;
+      border-radius: 12px;
+      background: var(--bg-subtle);
+      border: 1px solid var(--border);
+      margin-bottom: 20px;
+      flex-wrap: wrap;
+    }
+
+    .subtab-btn {
+      padding: 7px 14px;
+      border-radius: 9px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-family: var(--font-sans);
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.18s ease;
+    }
+
+    .subtab-btn.active { background: var(--surface); color: var(--ink); box-shadow: var(--shadow-sm); }
+
+    .task-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      padding: 13px 14px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      margin-bottom: 10px;
+      transition: all 0.2s ease;
+    }
+
+    .task-item:hover { border-color: var(--border-strong); }
+    .task-item.done { opacity: 0.65; }
+    .task-item.done .task-title { text-decoration: line-through; color: var(--ink-muted); }
+
+    .check-circle {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      border: 1.8px solid var(--border-strong);
+      background: var(--surface);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      flex-shrink: 0;
+      margin-top: 1px;
+      transition: all 0.18s ease;
+      color: transparent;
+    }
+
+    .task-item.done .check-circle { background: var(--sage); border-color: var(--sage); color: #FCFBF8; }
+
+    .task-body { flex: 1; min-width: 0; }
+    .task-title { font-size: 0.92rem; font-weight: 500; color: var(--ink); }
+    .task-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+
+    .low-energy-note {
+      font-size: 0.78rem;
+      color: var(--persimmon);
+      background: var(--persimmon-soft);
+      padding: 3px 8px;
+      border-radius: 6px;
+      display: inline-block;
+      margin-top: 5px;
+    }
+
+    .wheel-wrap { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; align-items: center; }
+
+    .wheel-slider-row {
+      display: grid;
+      grid-template-columns: 1fr 90px 28px;
+      align-items: center;
+      gap: 10px;
+      padding: 6px 0;
+      border-bottom: 1px dashed var(--border);
+      font-size: 0.82rem;
+    }
+    .wheel-slider-row:last-child { border-bottom: none; }
+
+    .habit-table { width: 100%; border-collapse: separate; border-spacing: 0 8px; }
+    .habit-table th {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--ink-muted);
+      font-weight: 600;
+      padding: 0 6px 6px;
+      text-align: center;
+    }
+    .habit-table th:first-child { text-align: left; }
+
+    .habit-row td {
+      background: var(--bg);
+      padding: 11px 8px;
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+      text-align: center;
+    }
+    .habit-row td:first-child { border-left: 1px solid var(--border); border-radius: 12px 0 0 12px; text-align: left; padding-left: 14px; }
+    .habit-row td:last-child { border-right: 1px solid var(--border); border-radius: 0 12px 12px 0; padding-right: 14px; }
+
+    .habit-dot {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      border: 1.5px solid var(--border-strong);
+      background: var(--surface);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: all 0.16s ease;
+      color: transparent;
+    }
+    .habit-dot:hover { border-color: var(--sage); transform: scale(1.06); }
+    .habit-dot.checked { background: var(--sage); border-color: var(--sage); color: #FCFBF8; }
+
+    .year-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    .month-card { background: var(--bg); border: 1px solid var(--border); border-radius: 12px; padding: 14px; }
+    .month-card.highlight { border-color: var(--sage); background: var(--sage-soft); }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(19, 22, 20, 0.55);
+      backdrop-filter: blur(4px);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      padding: 16px;
+    }
+    .modal-backdrop.open { display: flex; }
+
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
+      max-width: 480px;
+      width: 100%;
+      box-shadow: var(--shadow-md);
+      animation: fadeIn 0.2s ease;
+    }
+
+    .form-group { margin-bottom: 14px; }
+    .form-label { display: block; font-size: 0.78rem; font-weight: 600; color: var(--ink-muted); margin-bottom: 5px; }
+
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      right: 24px;
+      background: var(--ink);
+      color: var(--bg);
+      padding: 10px 18px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 500;
+      opacity: 0;
+      transform: translateY(10px);
+      pointer-events: none;
+      transition: all 0.25s ease;
+      z-index: 120;
+    }
+    .toast.show { opacity: 1; transform: translateY(0); }
+
+    .mobile-header {
+      display: none;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 18px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 50;
+    }
+
+    .mobile-bottom-nav {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 4px;
+      z-index: 50;
+      justify-content: space-around;
+    }
+
+    .mobile-nav-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      border: none;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 0.65rem;
+      font-weight: 600;
+      padding: 4px 6px;
+      border-radius: 8px;
+      cursor: pointer;
+    }
+    .mobile-nav-btn.active { color: var(--sage); background: var(--sage-soft); }
+    .mobile-nav-btn svg { width: 18px; height: 18px; }
+
+    @media (max-width: 980px) {
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar { display: none; }
+      .mobile-header { display: flex; }
+      .mobile-bottom-nav { display: flex; }
+      .main-area { padding: 20px 16px 88px; }
+      .grid-2, .grid-3, .grid-12, .wheel-wrap { grid-template-columns: 1fr; }
+      .year-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .page-title { font-size: 1.85rem; }
+    }
+
+    @media (max-width: 540px) {
+      .year-grid { grid-template-columns: 1fr; }
+      .habit-table { display: block; overflow-x: auto; }
+    }
+
+    .enso-path { stroke-dasharray: 220; stroke-dashoffset: 0; animation: drawEnso 1.4s ease-out; }
+    @keyframes drawEnso { from { stroke-dashoffset: 220; } to { stroke-dashoffset: 0; } }
+
+    .spacer-md { height: 20px; }
+    .spacer-sm { height: 12px; }
+    .flex-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+    .flex-wrap { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .text-muted { color: var(--ink-muted); font-size: 0.84rem; }
+    .text-sm { font-size: 0.82rem; }
+    .text-xs { font-size: 0.74rem; }
+    .fw-600 { font-weight: 600; }
+  </style>
+</head>
+<body>
+  <header class="mobile-header">
+    <div style="display:flex;align-items:center;gap:10px;">
+      <svg width="28" height="28" viewBox="0 0 40 40" fill="none">
+        <path class="enso-path" d="M20 5 C30 5 35 13 34 22 C33 31 25 36 16 34 C8 32 4 24 7 15 C9 9 14 6 18 6" stroke="var(--sage)" stroke-width="3.2" stroke-linecap="round"/>
+      </svg>
+      <div>
+        <div class="serif" style="font-size:1.15rem;font-weight:700;line-height:1;">Sanket · 2027</div>
+        <div style="font-size:0.65rem;color:var(--ink-muted);letter-spacing:0.08em;text-transform:uppercase;">Kyoto 12-Week Year</div>
+      </div>
+    </div>
+    <div style="display:flex;gap:6px;">
+      <button class="icon-btn" id="mobileLowEnergyBtn" title="Low-Energy Mode">⚡</button>
+      <button class="icon-btn" id="mobileSuratBtn" title="Surat Travel Mode">🚗</button>
+      <button class="icon-btn" id="mobileThemeBtn" title="Toggle Theme">◐</button>
+    </div>
+  </header>
+
+  <div class="app-shell">
+    <aside class="sidebar">
+      <div>
+        <div class="brand-lockup">
+          <svg width="36" height="36" viewBox="0 0 40 40" fill="none" aria-hidden="true">
+            <path class="enso-path" d="M20 5 C30.5 5 35.5 13 34.5 22 C33.5 31 25 36 16 34 C8 32 4 24 7 15 C9 9 14 6.2 18.5 5.8" stroke="var(--sage)" stroke-width="2.8" stroke-linecap="round"/>
+            <circle cx="20" cy="20" r="2.6" fill="var(--persimmon)" opacity="0.85"/>
+          </svg>
+          <div>
+            <div class="brand-title">Sanket · 2027</div>
+            <div class="brand-sub">Kyoto 12-Week Year</div>
+          </div>
+        </div>
+
+        <nav class="nav-list" id="desktopNav" aria-label="Main navigation">
+          <button class="nav-btn active" data-tab="overview">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+            Overview
+          </button>
+          <button class="nav-btn" data-tab="goals">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.7L5.8 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+            My Goals
+          </button>
+          <button class="nav-btn" data-tab="planner">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+            Planner
+          </button>
+          <button class="nav-btn" data-tab="today">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+            Today
+          </button>
+          <button class="nav-btn" data-tab="habits">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+            Habits
+          </button>
+          <button class="nav-btn" data-tab="progress">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 20h18"/><path d="M7 16l4-5 4 3 5-7"/></svg>
+            Progress
+          </button>
+          <button class="nav-btn" data-tab="reflect">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+            Reflect
+          </button>
+        </nav>
+      </div>
+
+      <div class="sidebar-footer">
+        <div class="mode-pill-row">
+          <button class="toggle-chip" id="toggleLowEnergy">
+            <span>⚡ Low-Energy Mode</span>
+            <span class="switch-dot"></span>
+          </button>
+          <button class="toggle-chip" id="toggleSurat">
+            <span>🚗 Surat Travel Week</span>
+            <span class="switch-dot"></span>
+          </button>
+        </div>
+        <div class="util-row">
+          <button class="icon-btn" id="themeToggleBtn">◐ Theme</button>
+          <button class="icon-btn" id="exportDataBtn">↓ Backup</button>
+          <button class="icon-btn" id="resetDataBtn">↺ Reset</button>
+        </div>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <section class="tab-panel active" id="tab-overview"></section>
+      <section class="tab-panel" id="tab-goals"></section>
+      <section class="tab-panel" id="tab-planner"></section>
+      <section class="tab-panel" id="tab-today"></section>
+      <section class="tab-panel" id="tab-habits"></section>
+      <section class="tab-panel" id="tab-progress"></section>
+      <section class="tab-panel" id="tab-reflect"></section>
+    </main>
+  </div>
+
+  <nav class="mobile-bottom-nav" id="mobileNav" aria-label="Mobile navigation">
+    <button class="mobile-nav-btn active" data-tab="overview">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+      Overview
+    </button>
+    <button class="mobile-nav-btn" data-tab="goals">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M12 2L15 8.5L22 9.3L17 14L18.2 21L12 17.7L5.8 21L7 14L2 9.3L9 8.5L12 2Z"/></svg>
+      Goals
+    </button>
+    <button class="mobile-nav-btn" data-tab="planner">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><rect x="3" y="4" width="18" height="17" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>
+      Plan
+    </button>
+    <button class="mobile-nav-btn" data-tab="today">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M2 12h2M20 12h2"/></svg>
+      Today
+    </button>
+    <button class="mobile-nav-btn" data-tab="habits">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></svg>
+      Habits
+    </button>
+    <button class="mobile-nav-btn" data-tab="progress">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M3 20h18"/><path d="M7 16l4-5 4 3 5-7"/></svg>
+      Charts
+    </button>
+    <button class="mobile-nav-btn" data-tab="reflect">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+      Reflect
+    </button>
+  </nav>
+
+  <div class="modal-backdrop" id="modalBackdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" id="modalBox"></div>
+  </div>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'sanket_2027_kyoto_planner_v1';
+
+    const DEFAULT_STATE = {
+      theme: 'light',
+      activeTab: 'overview',
+      plannerSubtab: 'cycle12',
+      goalFilter: 'All',
+      lowEnergyMode: false,
+      suratMode: false,
+      currentCycle: 1,
+      currentWeek: 1,
+
+      topPriorities: [
+        {
+          id: 'p1',
+          title: 'Scale Clyra Solutions + Personal Brand to $250K+ Net',
+          subtitle: 'AI governance, safety, policy & AI consulting — zero side-venture distractions',
+          goalId: 'g-clyra',
+          color: 'sage'
+        },
+        {
+          id: 'p2',
+          title: 'Body Recomposition: Lose 20 kg & Build Strength',
+          subtitle: 'Protein-first veg nutrition (Gujarati/South Indian/Punjabi) + 4x/wk training',
+          goalId: 'g-health',
+          color: 'persimmon'
+        },
+        {
+          id: 'p3',
+          title: 'Deep Focus, Mastery & Fatherhood Readiness',
+          subtitle: 'Daily planning system, AI Gov + American English accent, parenthood & growth reading',
+          goalId: 'g-growth',
+          color: 'indigo'
+        }
+      ],
+
+      wheelOfLife: [
+        { id: 'career', label: 'Career & Business', baseline: 3, current: 4, target: 9, note: 'Clyra Solutions + Personal Brand only' },
+        { id: 'finances', label: 'Finances & Wealth', baseline: 2, current: 3, target: 9, note: 'Debt-free + $250,000+ net annual profit' },
+        { id: 'health', label: 'Health & Fitness', baseline: 4, current: 5, target: 9, note: '-20 kg fat loss, muscle & strength, 7.5h sleep' },
+        { id: 'growth', label: 'Personal Growth', baseline: 4, current: 5, target: 9, note: 'AI Gov fluency, American accent, reading' },
+        { id: 'family', label: 'Family & Parenthood', baseline: 6, current: 7, target: 9, note: 'Parents visit (Jan–Feb 7), weddings, fatherhood prep' },
+        { id: 'community', label: 'Community & Network', baseline: 5, current: 6, target: 8, note: 'GPBO every Thursday + alternate Wednesdays' },
+        { id: 'focus', label: 'Focus & Systems', baseline: 3, current: 4, target: 8, note: 'Zero context-switching, Surat travel routine' },
+        { id: 'rest', label: 'Rest & Recharge', baseline: 3, current: 4, target: 8, note: 'Sleep floor & guilt-free downtime' }
+      ],
+
+      metrics: {
+        clyraNetUSD: 0,
+        clyraTargetUSD: 250000,
+        debtPaidPct: 0,
+        weightLostKg: 0,
+        weightTargetKg: 20,
+        sleepLog: [7.0, 7.5, 6.8, 7.5, 8.0, 7.2, 7.5],
+        sleepTarget: 7.5,
+        accentClipsRecorded: 1,
+        accentClipsTarget: 52,
+        booksRead: 0,
+        booksTarget: 12,
+        gpboSessions: 2,
+        gpboTarget: 72,
+        todayMeals: ['Gujarati (Protein-first)', 'South Indian']
+      },
+
+      goals: [
+        {
+          id: 'g-clyra',
+          area: 'Career & Business',
+          title: 'Scale Clyra Solutions + Personal Brand Lead Engine',
+          targetLabel: '4–5 active AI Governance/Safety retainers',
+          progress: 12,
+          cycle: 1,
+          widgetType: 'clyra'
+        },
+        {
+          id: 'g-finance',
+          area: 'Finances & Wealth',
+          title: 'Debt-Free & $250,000+ Net Annual Profit',
+          targetLabel: '$250K net after expenses + 100% debt cleared',
+          progress: 0,
+          cycle: 1,
+          widgetType: 'finance'
+        },
+        {
+          id: 'g-health',
+          area: 'Health & Fitness',
+          title: 'Lose 20 kg Fat & Build Muscle/Strength',
+          targetLabel: '-20 kg total (-5 kg per 12-week cycle)',
+          progress: 5,
+          cycle: 1,
+          widgetType: 'health'
+        },
+        {
+          id: 'g-sleep',
+          area: 'Rest & Recharge',
+          title: 'Protect 7.5h Sleep Floor & Recovery',
+          targetLabel: '7.5h average sleep across Ahmedabad & Surat',
+          progress: 68,
+          cycle: 1,
+          widgetType: 'sleep'
+        },
+        {
+          id: 'g-growth',
+          area: 'Personal Growth',
+          title: 'AI Governance Fluency & American English Accent',
+          targetLabel: '52 weekly accent clips + 4 AI policy modules',
+          progress: 15,
+          cycle: 1,
+          widgetType: 'language'
+        },
+        {
+          id: 'g-reading',
+          area: 'Family & Parenthood',
+          title: 'Fatherhood, Personal & Business Reading Shelf',
+          targetLabel: '12 books in 2027 (3 per 12-week cycle)',
+          progress: 10,
+          cycle: 1,
+          widgetType: 'reading'
+        },
+        {
+          id: 'g-gpbo',
+          area: 'Community & Network',
+          title: 'GPBO High-Trust Referral Cadence',
+          targetLabel: 'Every Thursday + alternate Wednesdays',
+          progress: 20,
+          cycle: 1,
+          widgetType: 'gpbo'
+        },
+        {
+          id: 'g-focus',
+          area: 'Focus & Systems',
+          title: 'Single-Venture Focus & Zero Context Switching',
+          targetLabel: '85%+ weekly 12-Week Year execution score',
+          progress: 30,
+          cycle: 1,
+          widgetType: 'focus'
+        }
+      ],
+
+      accentMilestones: [
+        { id: 'am1', label: 'Baseline 2-min recording & vowel/R-sound audit', done: true },
+        { id: 'am2', label: '30 days of 15-min American podcast shadowing', done: false },
+        { id: 'am3', label: 'Record 12 weekly AI Governance Loom explainers', done: false },
+        { id: 'am4', label: 'Confident North American B2B discovery calls', done: false }
+      ],
+
+      readingList: [
+        { id: 'b1', title: 'The Expectant Father / Raising a Baby Guide', category: 'Fatherhood', pages: 40, total: 260, done: false },
+        { id: 'b2', title: 'The 12 Week Year', category: 'Business Growth', pages: 85, total: 208, done: false },
+        { id: 'b3', title: 'Atomic Habits / Deep Work', category: 'Personal Growth', pages: 0, total: 290, done: false }
+      ],
+
+      cycles: [
+        {
+          num: 1,
+          name: 'Cycle 1: Foundation & First Clients',
+          dates: 'Jan 4 – Mar 28, 2027',
+          revTarget: 25000,
+          revActual: 0,
+          weightTarget: '-5 kg',
+          debtNote: 'Audit & freeze debt',
+          milestones: [
+            { id: 'm1', month: 'Jan', text: 'Finalize Clyra AI Gov/Safety offer & launch personal brand site', done: false },
+            { id: 'm2', month: 'Jan', text: 'Send 100 North American B2B outreaches while hosting parents & attending Jan wedding/baby shower', done: false },
+            { id: 'm3', month: 'Feb', text: 'Wrap parents visit (Feb 7) & Feb 1–2 wedding; lock alternate-week Surat car-travel bodyweight routine', done: false },
+            { id: 'm4', month: 'Feb', text: 'Close first $8K–$10K in Clyra AI consulting; finish 1st fatherhood book', done: false },
+            { id: 'm5', month: 'Mar', text: 'Hit $25,000 cumulative net profit & -5 kg fat loss; benchmark 12 weekly American accent clips', done: false }
+          ]
+        },
+        {
+          num: 2,
+          name: 'Cycle 2: Pipeline & Momentum',
+          dates: 'Apr 5 – Jun 27, 2027',
+          revTarget: 55000,
+          revActual: 0,
+          weightTarget: '-10 kg total',
+          debtNote: 'Pay down 35% of debt',
+          milestones: [
+            { id: 'm6', month: 'Apr', text: 'Scale to 4–5 active Clyra AI governance/safety retainers', done: false },
+            { id: 'm7', month: 'May', text: 'Publish 3 deep AI Governance case studies on personal brand', done: false },
+            { id: 'm8', month: 'Jun', text: 'Reach $80K cumulative net, 35% debt cleared, -10 kg total weight loss', done: false }
+          ]
+        },
+        {
+          num: 3,
+          name: 'Cycle 3: Scale & Authority',
+          dates: 'Jul 5 – Sep 27, 2027',
+          revTarget: 75000,
+          revActual: 0,
+          weightTarget: '-15 kg total',
+          debtNote: 'Pay down 75% of debt',
+          milestones: [
+            { id: 'm9', month: 'Jul', text: 'Move up-market to higher-ticket AI safety & policy advisory deals', done: false },
+            { id: 'm10', month: 'Aug', text: 'Delegate delivery ops so 60% of time stays on strategy & sales', done: false },
+            { id: 'm11', month: 'Sep', text: 'Reach $155K cumulative net, 75% debt cleared, -15 kg total weight loss', done: false }
+          ]
+        },
+        {
+          num: 4,
+          name: 'Cycle 4: Peak & Debt-Free',
+          dates: 'Oct 4 – Dec 26, 2027',
+          revTarget: 95000,
+          revActual: 0,
+          weightTarget: '-20 kg total',
+          debtNote: '100% Debt-Free + Reserve',
+          milestones: [
+            { id: 'm12', month: 'Oct', text: 'Lock 2028 enterprise renewals & annual AI governance retainers', done: false },
+            { id: 'm13', month: 'Nov', text: 'Clear final 25% of debt — officially 100% debt-free', done: false },
+            { id: 'm14', month: 'Dec', text: 'Cross $250,000+ net annual profit, -20 kg target, & 12 books read', done: false }
+          ]
+        }
+      ],
+
+      yearCalendar: [
+        { month: 'Jan', cycle: 'C1', events: ['Parents visiting (all month)', '1 Wedding & 1 Baby Shower', 'Launch Personal Brand Site'] },
+        { month: 'Feb', cycle: 'C1', events: ['Feb 1–2 Wedding', 'Parents visit ends Feb 7', 'Start alternate-week Surat trips'] },
+        { month: 'Mar', cycle: 'C1', events: ['Cycle 1 Review ($25K net)', '-5 kg milestone check', 'GPBO Thu + Alt Wed'] },
+        { month: 'Apr', cycle: 'C2', events: ['Cycle 2 Kickoff', 'Surat alternate weeks', '4–5 Clyra retainers'] },
+        { month: 'May', cycle: 'C2', events: ['3 AI Gov Case Studies', '35% Debt Payoff push', 'GPBO Thu + Alt Wed'] },
+        { month: 'Jun', cycle: 'C2', events: ['Mid-Year Audit ($80K net)', '-10 kg milestone check', 'Cycle 2 Review'] },
+        { month: 'Jul', cycle: 'C3', events: ['Cycle 3 Kickoff', 'Enterprise AI Policy deals', 'Surat alternate weeks'] },
+        { month: 'Aug', cycle: 'C3', events: ['Delegate delivery ops', 'Fatherhood & Business reading', 'GPBO Thu + Alt Wed'] },
+        { month: 'Sep', cycle: 'C3', events: ['75% Debt Cleared', '-15 kg milestone check', 'Cycle 3 Review ($155K net)'] },
+        { month: 'Oct', cycle: 'C4', events: ['Cycle 4 Sprint', 'Annual client renewals', 'Surat alternate weeks'] },
+        { month: 'Nov', cycle: 'C4', events: ['100% Debt-Free Milestone', 'American Accent mastery check', 'GPBO Thu + Alt Wed'] },
+        { month: 'Dec', cycle: 'C4', events: ['$250K+ Net Goal Achieved', '-20 kg & Strength achieved', '2028 Vision Retreat'] }
+      ],
+
+      weeklyPlan: [
+        { day: 'Mon', focus: 'Clyra Deep Work + 15 B2B Outreaches', suratAlt: 'Drive to Surat + Audio Podcast + 10 Outreaches', gym: 'Upper Body Strength', suratWorkout: '35m Pushups/Bands/Core at Surat Home', gpbo: false, done: false },
+        { day: 'Tue', focus: 'AI Governance Proposals + Personal Brand Post #1', suratAlt: 'Deep Work from Surat Home + 1 Proposal', gym: 'Lower Body + Core', suratWorkout: '35m Squats/Lunges/Planks at Surat Home', gpbo: false, done: false },
+        { day: 'Wed', focus: 'Client Delivery + Accent Shadowing (15m)', suratAlt: 'Client Calls + Accent Shadowing', gym: 'Active Recovery Walk', suratWorkout: '25m Brisk Walk + Mobility', gpbo: true, gpboNote: 'Alt Wed GPBO', done: false },
+        { day: 'Thu', focus: 'GPBO Networking + Follow-up Pipeline', suratAlt: 'GPBO Networking + Warm Referrals', gym: 'Full Body Strength', suratWorkout: '35m Resistance Band Strength Circuit', gpbo: true, gpboNote: 'Weekly GPBO', done: false },
+        { day: 'Fri', focus: 'Personal Brand Post #2 + 15 Outreaches + Weekly Clip', suratAlt: 'Drive back / Wrap calls + 2-min Accent Clip', gym: 'Hypertrophy + Conditioning', suratWorkout: '30m HIIT Bodyweight + Core', gpbo: false, done: false },
+        { day: 'Sat', focus: 'AI Policy Study Module + Fatherhood Reading', suratAlt: 'Family Time + 30p Reading', gym: 'Optional Mobility / Walk', suratWorkout: 'Optional Walk', gpbo: false, done: false },
+        { day: 'Sun', focus: '15-min Weekly Review & Next Week Top-3 Lock-in', suratAlt: 'Rest, Recharge & Weekly Review', gym: 'Full Rest', suratWorkout: 'Full Rest', gpbo: false, done: false }
+      ],
+
+      todayTasks: [
+        {
+          id: 't1',
+          title: '90-min deep work: Clyra AI Governance offer & 10 North American B2B outreaches',
+          lowEnergy: '25-min single-priority sprint: send 3 warm follow-ups or advance 1 active proposal',
+          goalId: 'g-clyra',
+          priority: true,
+          done: false
+        },
+        {
+          id: 't2',
+          title: '5-min morning Top-3 lock-in (zero side-venture switching)',
+          lowEnergy: 'Write 1 non-negotiable task for today and ignore everything else',
+          goalId: 'g-focus',
+          priority: true,
+          done: true
+        },
+        {
+          id: 't3',
+          title: '45-min Strength Training (Ahmedabad Gym)',
+          suratTitle: '35-min Bodyweight & Resistance Band Circuit (Surat Home)',
+          lowEnergy: '15-min brisk walk or 3 sets of pushups, squats & planks at home',
+          goalId: 'g-health',
+          priority: true,
+          done: false
+        },
+        {
+          id: 't4',
+          title: 'Hit protein-first vegetarian meals (Gujarati / South Indian / Punjabi)',
+          lowEnergy: 'Ensure a high-protein anchor at dinner (paneer/tofu/dal/whey)',
+          goalId: 'g-health',
+          priority: false,
+          done: false
+        },
+        {
+          id: 't5',
+          title: '15-min American English accent shadowing + 20 pages fatherhood/business reading',
+          lowEnergy: 'Listen to 15 min of an American podcast/audiobook during drive or walk',
+          goalId: 'g-growth',
+          priority: false,
+          done: false
+        },
+        {
+          id: 't6',
+          title: 'Prepare 2 warm referral asks for Thursday GPBO meeting',
+          lowEnergy: 'Message 1 GPBO connection to check in',
+          goalId: 'g-gpbo',
+          priority: false,
+          done: false
+        }
+      ],
+
+      habits: [
+        { id: 'h1', name: 'Clyra Deep Work (90m) / 10 Outreaches', goalId: 'g-clyra', days: [true, true, false, true, false, false, false] },
+        { id: 'h2', name: 'Protein-First Veg Nutrition', goalId: 'g-health', days: [true, true, true, true, false, false, false] },
+        { id: 'h3', name: 'Strength Workout (Gym / Surat Home)', goalId: 'g-health', days: [true, false, true, false, false, false, false] },
+        { id: 'h4', name: '7.5h Sleep Floor', goalId: 'g-sleep', days: [false, true, false, true, true, false, false] },
+        { id: 'h5', name: '15-min American Accent Shadowing', goalId: 'g-growth', days: [true, true, true, false, false, false, false] },
+        { id: 'h6', name: '20 Pages Reading (Fatherhood/Growth)', goalId: 'g-reading', days: [true, false, true, true, false, false, false] },
+        { id: 'h7', name: '5-min Morning Plan (No Switching)', goalId: 'g-focus', days: [true, true, true, true, false, false, false] }
+      ],
+
+      weeklyScores: [78, 82, 85, 80, 88, 0, 0, 0, 0, 0, 0, 0],
+
+      reflections: [
+        {
+          id: 'r1',
+          type: 'Weekly',
+          period: 'Cycle 1 · Week 1',
+          score: 78,
+          wins: 'Cut all distracting ventures cleanly and locked Clyra Solutions + Personal Brand as the sole revenue engine.',
+          bottlenecks: 'Afternoon energy dip led to checking messages instead of finishing outreach follow-ups.',
+          adjustment: 'Use Low-Energy Mode after 2:30 PM and batch all outreach before 11:30 AM IST.',
+          nextFocus: 'Close first discovery calls from North American B2B outreach and protect 4 strength sessions.'
+        }
+      ]
+    };
+
+    let state = loadState();
+
+    function cloneObj(obj) {
+      return JSON.parse(JSON.stringify(obj));
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return cloneObj(DEFAULT_STATE);
+        const parsed = JSON.parse(raw);
+        return Object.assign(cloneObj(DEFAULT_STATE), parsed);
+      } catch (e) {
+        return cloneObj(DEFAULT_STATE);
+      }
+    }
+
+    function saveState(silent = false) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage unavailable', e);
+      }
+      if (!silent) showToast('Saved to your 2027 plan');
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast');
+      if (!el) return;
+      el.textContent = msg;
+      el.classList.add('show');
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
+    }
+
+    function escapeHtml(str) {
+      return String(str ?? '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function computeExecutionScore() {
+      const taskTotal = state.todayTasks.length || 1;
+      const taskDone = state.todayTasks.filter(t => t.done).length;
+      const habitTotal = state.habits.length * 7 || 1;
+      const habitDone = state.habits.reduce((acc, h) => acc + h.days.filter(Boolean).length, 0);
+      const weekTotal = state.weeklyPlan.length || 1;
+      const weekDone = state.weeklyPlan.filter(w => w.done).length;
+      const score = Math.round(((taskDone / taskTotal) * 0.4 + (habitDone / habitTotal) * 0.4 + (weekDone / weekTotal) * 0.2) * 100);
+      return Math.min(100, Math.max(0, score));
+    }
+
+    function computeGoalProgress(goal) {
+      const linked = state.todayTasks.filter(t => t.goalId === goal.id);
+      const taskBoost = linked.length ? Math.round((linked.filter(t => t.done).length / linked.length) * 15) : 0;
+      if (goal.widgetType === 'finance' || goal.widgetType === 'clyra') {
+        const pct = Math.round((state.metrics.clyraNetUSD / state.metrics.clyraTargetUSD) * 100);
+        return Math.min(100, Math.max(goal.progress, pct));
+      }
+      if (goal.widgetType === 'health') {
+        const pct = Math.round((state.metrics.weightLostKg / state.metrics.weightTargetKg) * 100);
+        return Math.min(100, Math.max(pct, taskBoost));
+      }
+      if (goal.widgetType === 'sleep') {
+        const avg = state.metrics.sleepLog.reduce((a, b) => a + b, 0) / (state.metrics.sleepLog.length || 1);
+        return Math.min(100, Math.round((avg / state.metrics.sleepTarget) * 100));
+      }
+      if (goal.widgetType === 'reading') {
+        return Math.min(100, Math.round((state.metrics.booksRead / state.metrics.booksTarget) * 100));
+      }
+      if (goal.widgetType === 'language') {
+        const msDone = state.accentMilestones.filter(m => m.done).length;
+        return Math.min(100, Math.round((msDone / (state.accentMilestones.length || 1)) * 100));
+      }
+      if (goal.widgetType === 'gpbo') {
+        return Math.min(100, Math.round((state.metrics.gpboSessions / state.metrics.gpboTarget) * 100));
+      }
+      return Math.min(100, goal.progress + taskBoost);
+    }
+
+    function buildWheelSVG() {
+      const items = state.wheelOfLife;
+      const cx = 175, cy = 175, maxR = 122;
+      const n = items.length;
+      const pointAt = (i, val) => {
+        const angle = (Math.PI * 2 * i) / n - Math.PI / 2;
+        const r = (val / 10) * maxR;
+        return [cx + r * Math.cos(angle), cy + r * Math.sin(angle)];
+      };
+      const poly = (key) => items.map((it, i) => pointAt(i, it[key]).map(v => v.toFixed(1)).join(',')).join(' ');
+
+      let rings = '';
+      [2, 4, 6, 8, 10].forEach(level => {
+        const pts = items.map((_, i) => pointAt(i, level).map(v => v.toFixed(1)).join(',')).join(' ');
+        rings += `<polygon points="${pts}" fill="none" stroke="var(--border)" stroke-width="${level === 10 ? 1.2 : 0.8}" stroke-dasharray="${level === 10 ? '' : '3 3'}"/>`;
+      });
+
+      let axes = '';
+      let labels = '';
+      items.forEach((it, i) => {
+        const [x2, y2] = pointAt(i, 10);
+        const [lx, ly] = pointAt(i, 12.2);
+        axes += `<line x1="${cx}" y1="${cy}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="var(--border)" stroke-width="0.9"/>`;
+        const anchor = Math.abs(lx - cx) < 15 ? 'middle' : lx > cx ? 'start' : 'end';
+        const shortLabel = it.label.split(' ')[0];
+        labels += `<text x="${lx.toFixed(1)}" y="${(ly + 4).toFixed(1)}" text-anchor="${anchor}" fill="var(--ink-muted)" font-size="10.5" font-weight="600">${escapeHtml(shortLabel)}</text>`;
+      });
+
+      const dots = items.map((it, i) => {
+        const [x, y] = pointAt(i, it.current);
+        return `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="4.2" fill="var(--sage)" stroke="var(--surface)" stroke-width="1.8"/>`;
+      }).join('');
+
+      return `
+        <svg viewBox="0 0 350 350" style="width:100%;max-width:340px;margin:0 auto;display:block;" aria-label="Wheel of Life Chart">
+          ${rings}
+          ${axes}
+          <polygon points="${poly('target')}" fill="var(--indigo)" fill-opacity="0.08" stroke="var(--indigo)" stroke-width="1.4" stroke-dasharray="4 4"/>
+          <polygon points="${poly('current')}" fill="var(--sage)" fill-opacity="0.24" stroke="var(--sage)" stroke-width="2.2"/>
+          ${dots}
+          ${labels}
+        </svg>
+      `;
+    }
+
+    function buildSleepGaugeSVG(avg, target) {
+      const ratio = Math.min(1, avg / 9);
+      const r = 64;
+      const circ = Math.PI * r;
+      const offset = circ * (1 - ratio);
+      const ok = avg >= target;
+      return `
+        <svg viewBox="0 0 180 108" style="width:100%;max-width:190px;display:block;margin:0 auto;">
+          <path d="M 26 90 A 64 64 0 0 1 154 90" fill="none" stroke="var(--bg-subtle)" stroke-width="12" stroke-linecap="round"/>
+          <path d="M 26 90 A 64 64 0 0 1 154 90" fill="none" stroke="${ok ? 'var(--sage)' : 'var(--persimmon)'}" stroke-width="12" stroke-linecap="round" stroke-dasharray="${circ.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}" style="transition:stroke-dashoffset 0.6s ease;"/>
+          <text x="90" y="76" text-anchor="middle" font-family="var(--font-mono)" font-size="22" font-weight="600" fill="var(--ink)">${avg.toFixed(1)}h</text>
+          <text x="90" y="96" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)">Target ${target}h floor</text>
+        </svg>
+      `;
+    }
+
+    function buildExecutionRingSVG(score) {
+      const r = 38;
+      const c = 2 * Math.PI * r;
+      const offset = c * (1 - score / 100);
+      return `
+        <svg width="96" height="96" viewBox="0 0 96 96">
+          <circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--bg-subtle)" stroke-width="8"/>
+          <circle cx="48" cy="48" r="${r}" fill="none" stroke="var(--sage)" stroke-width="8" stroke-linecap="round"
+            stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${offset.toFixed(1)}"
+            transform="rotate(-90 48 48)" style="transition:stroke-dashoffset 0.5s ease;"/>
+          <text x="48" y="52" text-anchor="middle" font-family="var(--font-mono)" font-size="17" font-weight="600" fill="var(--ink)">${score}%</text>
+        </svg>
+      `;
+    }
+
+    function buildTrendChartSVG() {
+      const scores = [...state.weeklyScores];
+      scores[state.currentWeek - 1] = computeExecutionScore();
+      const w = 520, h = 190, padL = 34, padR = 16, padT = 18, padB = 28;
+      const plotW = w - padL - padR;
+      const plotH = h - padT - padB;
+      const activePts = scores.map((v, i) => ({ x: padL + (i / 11) * plotW, y: padT + plotH * (1 - v / 100), v, w: i + 1 }));
+      const nonZero = activePts.filter(p => p.v > 0);
+      const lineD = nonZero.map((p, idx) => `${idx === 0 ? 'M' : 'L'} ${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join(' ');
+      const areaD = nonZero.length ? `${lineD} L ${nonZero[nonZero.length - 1].x.toFixed(1)} ${padT + plotH} L ${nonZero[0].x.toFixed(1)} ${padT + plotH} Z` : '';
+      const y85 = padT + plotH * (1 - 0.85);
+
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+          <defs>
+            <linearGradient id="sageGrad" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="var(--sage)" stop-opacity="0.32"/>
+              <stop offset="100%" stop-color="var(--sage)" stop-opacity="0.02"/>
+            </linearGradient>
+          </defs>
+          <line x1="${padL}" y1="${y85.toFixed(1)}" x2="${w - padR}" y2="${y85.toFixed(1)}" stroke="var(--gold)" stroke-width="1.2" stroke-dasharray="4 4"/>
+          <text x="${w - padR - 4}" y="${(y85 - 5).toFixed(1)}" text-anchor="end" font-size="10" fill="var(--gold)" font-weight="600">85% Target</text>
+          ${[0, 50, 100].map(val => {
+            const yy = padT + plotH * (1 - val / 100);
+            return `<line x1="${padL}" y1="${yy}" x2="${w - padR}" y2="${yy}" stroke="var(--border)" stroke-width="0.8"/>
+                    <text x="${padL - 8}" y="${yy + 3}" text-anchor="end" font-size="10" fill="var(--ink-faint)" font-family="var(--font-mono)">${val}</text>`;
+          }).join('')}
+          ${areaD ? `<path d="${areaD}" fill="url(#sageGrad)"/>` : ''}
+          ${lineD ? `<path d="${lineD}" fill="none" stroke="var(--sage)" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>` : ''}
+          ${activePts.map(p => `
+            <text x="${p.x.toFixed(1)}" y="${h - 8}" text-anchor="middle" font-size="10" fill="var(--ink-muted)" font-family="var(--font-mono)">W${p.w}</text>
+            ${p.v > 0 ? `<circle cx="${p.x.toFixed(1)}" cy="${p.y.toFixed(1)}" r="4" fill="var(--surface)" stroke="var(--sage)" stroke-width="2.2"><title>Week ${p.w}: ${p.v}%</title></circle>` : ''}
+          `).join('')}
+        </svg>
+      `;
+    }
+
+    function buildRevenueChartSVG() {
+      const w = 500, h = 185, padL = 46, padB = 28, padT = 18;
+      const maxV = 100000;
+      const barW = 36;
+      const gap = 98;
+      return `
+        <svg viewBox="0 0 ${w} ${h}" style="width:100%;height:auto;display:block;">
+          ${[0, 50000, 100000].map(v => {
+            const y = padT + (h - padT - padB) * (1 - v / maxV);
+            return `<line x1="${padL}" y1="${y}" x2="${w - 14}" y2="${y}" stroke="var(--border)" stroke-width="0.8"/>
+                    <text x="${padL - 8}" y="${y + 3}" text-anchor="end" font-size="10" fill="var(--ink-faint)" font-family="var(--font-mono)">$${v / 1000}k</text>`;
+          }).join('')}
+          ${state.cycles.map((c, idx) => {
+            const x = padL + 28 + idx * gap;
+            const plotH = h - padT - padB;
+            const tH = (c.revTarget / maxV) * plotH;
+            const aVal = idx === 0 ? Math.min(c.revTarget, state.metrics.clyraNetUSD) : c.revActual;
+            const aH = Math.min(plotH, (aVal / maxV) * plotH);
+            return `
+              <rect x="${x}" y="${padT + plotH - tH}" width="${barW}" height="${tH}" rx="6" fill="var(--indigo-soft)" stroke="var(--indigo)" stroke-width="1"/>
+              <rect x="${x + 6}" y="${padT + plotH - aH}" width="${barW - 12}" height="${aH}" rx="4" fill="var(--sage)"/>
+              <text x="${x + barW / 2}" y="${h - 8}" text-anchor="middle" font-size="10.5" fill="var(--ink-muted)" font-weight="600">Cycle ${c.num}</text>
+              <text x="${x + barW / 2}" y="${padT + plotH - tH - 5}" text-anchor="middle" font-size="9.5" fill="var(--indigo)" font-family="var(--font-mono)">$${c.revTarget / 1000}k</text>
+            `;
+          }).join('')}
+        </svg>
+      `;
+    }
+
+    function renderOverview() {
+      const score = computeExecutionScore();
+      const revPct = Math.min(100, Math.round((state.metrics.clyraNetUSD / state.metrics.clyraTargetUSD) * 100));
+      const wtPct = Math.min(100, Math.round((state.metrics.weightLostKg / state.metrics.weightTargetKg) * 100));
+      const avgSleep = state.metrics.sleepLog.reduce((a, b) => a + b, 0) / state.metrics.sleepLog.length;
+
+      document.getElementById('tab-overview').innerHTML = `
+        <div class="topbar">
+          <div>
+            <div class="page-kicker">Calm Kyoto Minimal · 2027 Command Center</div>
+            <h1 class="page-title">Welcome back, Sanket</h1>
+            <p class="page-sub">One business engine (Clyra Solutions + Personal Brand), 20 kg recomposition, and calm daily execution.</p>
+          </div>
+          <div class="status-badges">
+            <span class="badge badge-sage">Cycle ${state.currentCycle} · Week ${state.currentWeek}</span>
+            ${state.lowEnergyMode ? '<span class="badge badge-persimmon">⚡ Low-Energy Mode Active</span>' : ''}
+            ${state.suratMode ? '<span class="badge badge-indigo">🚗 Surat Home Week (No Gym)</span>' : '<span class="badge">🏠 Ahmedabad Home Week</span>'}
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.1em;">Clyra Net Profit</div>
+                <div class="mono" style="font-size:1.65rem;font-weight:600;margin-top:4px;">$${state.metrics.clyraNetUSD.toLocaleString()}</div>
+                <div class="text-xs text-muted">of $250,000 target (${revPct}%) · Debt ${state.metrics.debtPaidPct}%</div>
+              </div>
+              <button class="btn btn-sm" data-action="open-revenue-modal">+ Log</button>
+            </div>
+            <div class="spacer-sm"></div>
+            <div class="progress-track"><div class="progress-fill" style="width:${revPct}%"></div></div>
+          </div>
+
+          <div class="card">
+            <div class="flex-between">
+              <div>
+                <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.1em;">Body Recomposition</div>
+                <div class="mono" style="font-size:1.65rem;font-weight:600;margin-top:4px;">-${state.metrics.weightLostKg.toFixed(1)} kg</div>
+                <div class="text-xs text-muted">of -20.0 kg target (${wtPct}%) · Sleep ${avgSleep.toFixed(1)}h</div>
+              </div>
+              <button class="btn btn-sm" data-action="open-weight-modal">+ Log</button>
+            </div>
+            <div class="spacer-sm"></div>
+            <div class="progress-track"><div class="progress-fill persimmon" style="width:${wtPct}%"></div></div>
+          </div>
+
+          <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:14px;">
+            <div>
+              <div class="text-xs text-muted" style="text-transform:uppercase;letter-spacing:0.1em;">Weekly Execution</div>
+              <div class="serif" style="font-size:1.35rem;margin-top:4px;">${score >= 85 ? 'In Flow' : score >= 60 ? 'Building Rhythm' : 'Protect Focus'}</div>
+              <div class="text-xs text-muted">Target: 85%+ across Today & Habits</div>
+              <button class="btn btn-sm" style="margin-top:10px;" data-jump="today">Open Today →</button>
+            </div>
+            ${buildExecutionRingSVG(score)}
+          </div>
+        </div>
+
+        <div class="spacer-md"></div>
+
+        <div class="grid-12">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Editable Wheel of Life</h2>
+                <p class="card-desc">Drag sliders to update your live 2027 balance. Solid sage = current; dashed indigo = 2027 target.</p>
+              </div>
+              <span class="badge badge-sage">Live SVG</span>
+            </div>
+            <div class="wheel-wrap">
+              <div id="wheelSvgContainer">${buildWheelSVG()}</div>
+              <div>
+                ${state.wheelOfLife.map((it, idx) => `
+                  <div class="wheel-slider-row">
+                    <div>
+                      <div class="fw-600">${escapeHtml(it.label)}</div>
+                      <div class="text-xs text-muted">${escapeHtml(it.note)}</div>
+                    </div>
+                    <input type="range" min="1" max="10" value="${it.current}" data-wheel-idx="${idx}" aria-label="${escapeHtml(it.label)} score"/>
+                    <span class="mono fw-600" data-wheel-val="${idx}" style="text-align:right;color:var(--sage);">${it.current}</span>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Top 3 Priorities for 2027</h2>
+                  <p class="card-desc">Click any priority to edit. Everything else is noise.</p>
+                </div>
+                <span class="badge badge-gold">Locked In</span>
+              </div>
+              ${state.topPriorities.map((p, idx) => {
+                const g = state.goals.find(x => x.id === p.goalId);
+                const pct = g ? computeGoalProgress(g) : 0;
+                return `
+                  <div style="padding:13px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);margin-bottom:10px;">
+                    <div class="flex-between">
+                      <span class="badge badge-${p.color}">Priority 0${idx + 1}</span>
+                      <button class="btn btn-ghost btn-sm" data-edit-priority="${p.id}">Edit</button>
+                    </div>
+                    <div class="fw-600" style="margin-top:8px;font-size:0.95rem;">${escapeHtml(p.title)}</div>
+                    <div class="text-xs text-muted" style="margin-top:2px;">${escapeHtml(p.subtitle)}</div>
+                    <div class="flex-between" style="margin-top:10px;">
+                      <div class="progress-track" style="flex:1;"><div class="progress-fill ${p.color === 'persimmon' ? 'persimmon' : ''}" style="width:${pct}%"></div></div>
+                      <span class="mono text-xs fw-600">${pct}%</span>
+                    </div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+
+            <div class="card">
+              <div class="card-head" style="margin-bottom:10px;">
+                <div>
+                  <h2 class="card-title">2027 Anchor Rhythms</h2>
+                  <p class="card-desc">Real-world constraints baked into your plan</p>
+                </div>
+              </div>
+              <div style="display:flex;flex-direction:column;gap:8px;font-size:0.84rem;">
+                <div class="flex-between"><span>👨‍👩‍👦 Parents Visiting</span><span class="mono text-xs badge badge-gold">Jan – Feb 7</span></div>
+                <div class="flex-between"><span>💍 Weddings & Baby Shower</span><span class="mono text-xs badge badge-persimmon">Jan & Feb 1–2</span></div>
+                <div class="flex-between"><span>🚗 Surat Car Travel</span><span class="mono text-xs badge badge-indigo">Alt Weeks (post-Feb 7)</span></div>
+                <div class="flex-between"><span>🤝 GPBO Networking</span><span class="mono text-xs badge badge-sage">Every Thu + Alt Wed</span></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderGoals() {
+      const areas = ['All', ...new Set(state.goals.map(g => g.area))];
+      const filtered = state.goalFilter === 'All' ? state.goals : state.goals.filter(g => g.area === state.goalFilter);
+      const avgSleep = state.metrics.sleepLog.reduce((a, b) => a + b, 0) / state.metrics.sleepLog.length;
+
+      document.getElementById('tab-goals').innerHTML = `
+        <div class="topbar">
+          <div>
+            <div class="page-kicker">Life Areas & Custom Progress Widgets</div>
+            <h1 class="page-title">My 2027 Goals</h1>
+            <p class="page-sub">Every goal is connected to your daily tasks, habits, and 12-week cycles.</p>
+          </div>
+          <button class="btn btn-primary" data-action="open-new-goal-modal">+ Add Goal</button>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="badge badge-sage">Finances & Business</span>
+                <h3 class="card-title" style="margin-top:6px;">Clyra $250K & Debt-Free</h3>
+              </div>
+              <button class="btn btn-sm" data-action="open-revenue-modal">Update</button>
+            </div>
+            <div class="mono" style="font-size:1.55rem;font-weight:600;">$${state.metrics.clyraNetUSD.toLocaleString()} <span class="text-xs text-muted">/ $250,000</span></div>
+            <div class="spacer-sm"></div>
+            <div class="progress-track" style="height:12px;">
+              <div class="progress-fill" style="width:${Math.min(100, (state.metrics.clyraNetUSD / 250000) * 100)}%"></div>
+            </div>
+            <div class="flex-between text-xs mono text-muted" style="margin-top:6px;">
+              <span>C1:$25k</span><span>C2:$80k</span><span>C3:$155k</span><span>C4:$250k</span>
+            </div>
+            <div class="spacer-sm"></div>
+            <div class="flex-between text-sm">
+              <span>Debt Cleared</span>
+              <span class="mono fw-600" style="color:var(--gold);">${state.metrics.debtPaidPct}%</span>
+            </div>
+            <div class="progress-track" style="margin-top:5px;"><div class="progress-fill persimmon" style="width:${state.metrics.debtPaidPct}%"></div></div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="badge badge-indigo">Sleep & Recovery</span>
+                <h3 class="card-title" style="margin-top:6px;">7-Day Sleep Gauge</h3>
+              </div>
+              <button class="btn btn-sm" data-action="open-sleep-modal">+ Log</button>
+            </div>
+            ${buildSleepGaugeSVG(avgSleep, state.metrics.sleepTarget)}
+            <div class="flex-between text-xs mono text-muted" style="margin-top:6px;">
+              ${state.metrics.sleepLog.map((h, i) => `<span>D${i + 1}:${h}</span>`).join('')}
+            </div>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="badge badge-persimmon">Health & Strength</span>
+                <h3 class="card-title" style="margin-top:6px;">-20 kg Recomposition</h3>
+              </div>
+              <button class="btn btn-sm" data-action="open-weight-modal">+ Log</button>
+            </div>
+            <div class="mono" style="font-size:1.55rem;font-weight:600;">-${state.metrics.weightLostKg.toFixed(1)} kg <span class="text-xs text-muted">/ -20.0 kg</span></div>
+            <div class="spacer-sm"></div>
+            <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;">
+              ${[5, 10, 15, 20].map((m, i) => {
+                const hit = state.metrics.weightLostKg >= m;
+                return `<div style="padding:8px 4px;border-radius:9px;text-align:center;border:1px solid ${hit ? 'var(--sage)' : 'var(--border)'};background:${hit ? 'var(--sage-soft)' : 'var(--bg)'};">
+                  <div class="mono text-xs fw-600" style="color:${hit ? 'var(--sage)' : 'var(--ink-muted)'};">-${m}kg</div>
+                  <div class="text-xs text-muted">C${i + 1}</div>
+                </div>`;
+              }).join('')}
+            </div>
+            <div class="text-xs text-muted" style="margin-top:10px;">Veg Protein-First · Gujarati, South Indian, Punjabi, Asian & Mexican</div>
+          </div>
+        </div>
+
+        <div class="spacer-md"></div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="badge badge-indigo">Language & Mastery</span>
+                <h3 class="card-title" style="margin-top:6px;">American English Accent & AI Governance</h3>
+                <p class="card-desc">Click milestones as you unlock them; log weekly 2-min speaking clips.</p>
+              </div>
+              <button class="btn btn-sm" data-action="inc-accent-clip">+1 Clip (${state.metrics.accentClipsRecorded}/52)</button>
+            </div>
+            ${state.accentMilestones.map(m => `
+              <div class="task-item ${m.done ? 'done' : ''}" style="margin-bottom:8px;padding:10px 12px;">
+                <button class="check-circle" data-toggle-accent="${m.id}">✓</button>
+                <div class="task-title" style="font-size:0.86rem;">${escapeHtml(m.label)}</div>
+              </div>
+            `).join('')}
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <span class="badge badge-gold">Reading Shelf</span>
+                <h3 class="card-title" style="margin-top:6px;">Fatherhood, Personal & Business Growth</h3>
+                <p class="card-desc">${state.metrics.booksRead} of ${state.metrics.booksTarget} books finished in 2027</p>
+              </div>
+              <button class="btn btn-sm" data-action="open-book-modal">+ Add Book</button>
+            </div>
+            ${state.readingList.map(b => {
+              const pct = Math.min(100, Math.round((b.pages / (b.total || 1)) * 100));
+              return `
+                <div style="padding:10px 12px;border-radius:10px;border:1px solid var(--border);background:var(--bg);margin-bottom:8px;">
+                  <div class="flex-between">
+                    <div>
+                      <div class="fw-600 text-sm">${escapeHtml(b.title)}</div>
+                      <span class="text-xs text-muted">${escapeHtml(b.category)} · ${b.pages}/${b.total}p</span>
+                    </div>
+                    <button class="btn btn-sm" data-add-pages="${b.id}">+20p</button>
+                  </div>
+                  <div class="progress-track" style="margin-top:7px;height:6px;"><div class="progress-fill indigo" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+
+        <div class="spacer-md"></div>
+
+        <div class="flex-between" style="flex-wrap:wrap;margin-bottom:14px;">
+          <h2 class="serif" style="font-size:1.55rem;">All Goals by Life Area</h2>
+          <div class="flex-wrap">
+            ${areas.map(a => `<button class="btn btn-sm ${state.goalFilter === a ? 'btn-primary' : ''}" data-goal-filter="${escapeHtml(a)}">${escapeHtml(a)}</button>`).join('')}
+          </div>
+        </div>
+
+        <div class="grid-2">
+          ${filtered.map(g => {
+            const pct = computeGoalProgress(g);
+            const linkedTasks = state.todayTasks.filter(t => t.goalId === g.id);
+            return `
+              <div class="card">
+                <div class="flex-between">
+                  <span class="badge">${escapeHtml(g.area)}</span>
+                  <div style="display:flex;gap:4px;">
+                    <button class="btn btn-ghost btn-sm" data-edit-goal="${g.id}">Edit</button>
+                    <button class="btn btn-ghost btn-sm" data-delete-goal="${g.id}">✕</button>
+                  </div>
+                </div>
+                <h3 class="card-title" style="margin-top:8px;">${escapeHtml(g.title)}</h3>
+                <p class="card-desc">${escapeHtml(g.targetLabel)}</p>
+                <div class="flex-between" style="margin-top:14px;">
+                  <span class="text-xs text-muted">${linkedTasks.length} linked daily task${linkedTasks.length === 1 ? '' : 's'}</span>
+                  <span class="mono text-sm fw-600" style="color:var(--sage);">${pct}%</span>
+                </div>
+                <div class="progress-track" style="margin-top:6px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              </div>
+            `;
+          }).join('')}
+        </div>
+      `;
+    }
+
+    function renderPlanner() {
+      const sub = state.plannerSubtab;
+      let content = '';
+
+      if (sub === 'cycle12') {
+        content = `
+          <div class="grid-2">
+            ${state.cycles.map(c => {
+              const doneCount = c.milestones.filter(m => m.done).length;
+              const pct = Math.round((doneCount / (c.milestones.length || 1)) * 100);
+              return `
+                <div class="card" style="${c.num === state.currentCycle ? 'border-color:var(--sage);' : ''}">
+                  <div class="flex-between">
+                    <span class="badge ${c.num === state.currentCycle ? 'badge-sage' : ''}">${c.num === state.currentCycle ? 'Active · ' : ''}${escapeHtml(c.dates)}</span>
+                    <button class="btn btn-sm" data-set-cycle="${c.num}">${c.num === state.currentCycle ? 'Current' : 'Set Active'}</button>
+                  </div>
+                  <h3 class="card-title" style="margin-top:10px;">${escapeHtml(c.name)}</h3>
+                  <div class="flex-wrap" style="margin-top:8px;">
+                    <span class="badge badge-indigo">Net: $${c.revTarget.toLocaleString()}</span>
+                    <span class="badge badge-persimmon">Weight: ${escapeHtml(c.weightTarget)}</span>
+                    <span class="badge badge-gold">${escapeHtml(c.debtNote)}</span>
+                  </div>
+                  <div class="spacer-sm"></div>
+                  ${c.milestones.map(m => `
+                    <div class="task-item ${m.done ? 'done' : ''}" style="padding:9px 11px;margin-bottom:7px;">
+                      <button class="check-circle" data-toggle-milestone="${c.num}:${m.id}">✓</button>
+                      <div class="task-body">
+                        <div class="task-title" style="font-size:0.84rem;"><strong class="mono">${escapeHtml(m.month)}:</strong> ${escapeHtml(m.text)}</div>
+                      </div>
+                    </div>
+                  `).join('')}
+                  <div class="flex-between text-xs text-muted" style="margin-top:8px;">
+                    <span>Milestones completed</span>
+                    <span class="mono fw-600">${doneCount}/${c.milestones.length} (${pct}%)</span>
+                  </div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        `;
+      } else if (sub === 'yearly') {
+        content = `
+          <div class="year-grid">
+            ${state.yearCalendar.map((m, i) => `
+              <div class="month-card ${i < 3 ? 'highlight' : ''}">
+                <div class="flex-between" style="margin-bottom:8px;">
+                  <span class="serif" style="font-size:1.25rem;font-weight:700;">${escapeHtml(m.month)} 2027</span>
+                  <span class="badge">${escapeHtml(m.cycle)}</span>
+                </div>
+                <ul style="padding-left:16px;font-size:0.8rem;color:var(--ink-muted);display:flex;flex-direction:column;gap:5px;">
+                  ${m.events.map(ev => `<li>${escapeHtml(ev)}</li>`).join('')}
+                </ul>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (sub === 'monthly') {
+        const activeC = state.cycles.find(c => c.num === state.currentCycle) || state.cycles[0];
+        const byMonth = {};
+        activeC.milestones.forEach(m => {
+          if (!byMonth[m.month]) byMonth[m.month] = [];
+          byMonth[m.month].push(m);
+        });
+        content = `
+          <div class="flex-between" style="margin-bottom:14px;">
+            <h2 class="serif" style="font-size:1.5rem;">${escapeHtml(activeC.name)} — Monthly Milestones</h2>
+            <button class="btn btn-primary btn-sm" data-action="open-milestone-modal">+ Add Milestone</button>
+          </div>
+          <div class="grid-3">
+            ${Object.entries(byMonth).map(([month, items]) => `
+              <div class="card">
+                <h3 class="card-title" style="margin-bottom:12px;">${escapeHtml(month)} 2027</h3>
+                ${items.map(m => `
+                  <div class="task-item ${m.done ? 'done' : ''}" style="padding:10px;">
+                    <button class="check-circle" data-toggle-milestone="${activeC.num}:${m.id}">✓</button>
+                    <div class="task-title" style="font-size:0.84rem;">${escapeHtml(m.text)}</div>
+                  </div>
+                `).join('')}
+              </div>
+            `).join('')}
+          </div>
+        `;
+      } else if (sub === 'weekly') {
+        content = `
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Weekly Execution Blueprint — ${state.suratMode ? '🚗 Surat Travel Week' : '🏠 Ahmedabad Home Week'}</h2>
+                <p class="card-desc">Toggle Surat Travel Week in the sidebar to swap workouts & travel-day blocks automatically.</p>
+              </div>
+              <span class="badge badge-sage">GPBO: Thu + Alt Wed</span>
+            </div>
+            ${state.weeklyPlan.map((w, idx) => `
+              <div class="task-item ${w.done ? 'done' : ''}">
+                <button class="check-circle" data-toggle-week="${idx}">✓</button>
+                <div class="task-body">
+                  <div class="flex-between" style="flex-wrap:wrap;">
+                    <div class="task-title"><span class="mono fw-600" style="color:var(--sage);margin-right:8px;">${w.day}</span>${escapeHtml(state.suratMode ? w.suratAlt : w.focus)}</div>
+                    <div class="flex-wrap">
+                      <span class="badge badge-persimmon">🏋️ ${escapeHtml(state.suratMode ? w.suratWorkout : w.gym)}</span>
+                      ${w.gpbo ? `<span class="badge badge-indigo">🤝 ${escapeHtml(w.gpboNote)}</span>` : ''}
+                    </div>
+                  </div>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        `;
+      }
+
+      document.getElementById('tab-planner').innerHTML = `
+        <div class="topbar">
+          <div>
+            <div class="page-kicker">The 12 Week Year System</div>
+            <h1 class="page-title">2027 Planner</h1>
+            <p class="page-sub">Switch cleanly between 12-week cycles, yearly anchors, monthly milestones, and weekly rhythms.</p>
+          </div>
+        </div>
+        <div class="subtabs">
+          <button class="subtab-btn ${sub === 'cycle12' ? 'active' : ''}" data-subtab="cycle12">12-Week Cycles</button>
+          <button class="subtab-btn ${sub === 'yearly' ? 'active' : ''}" data-subtab="yearly">Yearly 2027</button>
+          <button class="subtab-btn ${sub === 'monthly' ? 'active' : ''}" data-subtab="monthly">Monthly Milestones</button>
+          <button class="subtab-btn ${sub === 'weekly' ? 'active' : ''}" data-subtab="weekly">Weekly Blueprint</button>
+        </div>
+        ${content}
+      `;
+    }
+
+    function renderToday() {
+      const done = state.todayTasks.filter(t => t.done).length;
+      const total = state.todayTasks.length || 1;
+      const pct = Math.round((done / total) * 100);
+      const priorities = state.todayTasks.filter(t => t.priority);
+      const secondary = state.todayTasks.filter(t => !t.priority);
+
+      const renderTaskCard = (t) => {
+        const goal = state.goals.find(g => g.id === t.goalId);
+        const displayTitle = state.lowEnergyMode && t.lowEnergy
+          ? t.lowEnergy
+          : (state.suratMode && t.suratTitle ? t.suratTitle : t.title);
+        return `
+          <div class="task-item ${t.done ? 'done' : ''}">
+            <button class="check-circle" data-toggle-task="${t.id}" aria-label="Toggle task">✓</button>
+            <div class="task-body">
+              <div class="task-title">${escapeHtml(displayTitle)}</div>
+              ${!state.lowEnergyMode && t.lowEnergy ? `<div class="low-energy-note">⚡ Low-energy alt: ${escapeHtml(t.lowEnergy)}</div>` : ''}
+              <div class="task-meta">
+                ${goal ? `<span class="badge badge-sage">↗ ${escapeHtml(goal.area)}</span>` : ''}
+                ${t.priority ? `<span class="badge badge-gold">Top Priority</span>` : ''}
+              </div>
+            </div>
+            <button class="btn btn-ghost btn-sm" data-delete-task="${t.id}" title="Delete task">✕</button>
+          </div>
+        `;
+      };
+
+      document.getElementById('tab-today').innerHTML = `
+        <div class="topbar">
+          <div>
+            <div class="page-kicker">Daily Execution · Anti-Context-Switching</div>
+            <h1 class="page-title">Today's Focus</h1>
+            <p class="page-sub">${state.lowEnergyMode ? 'Low-Energy Mode active — minimum viable momentum to protect your streak.' : 'Lock your Top 3 before opening messages. Every checked task updates your goals.'}</p>
+          </div>
+          <div class="flex-wrap">
+            <button class="btn ${state.lowEnergyMode ? 'btn-indigo' : ''}" data-action="toggle-low-energy">⚡ ${state.lowEnergyMode ? 'Low-Energy: ON' : 'Low-Energy: OFF'}</button>
+            <button class="btn btn-primary" data-action="open-task-modal">+ Add Task</button>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <div>
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Daily Top 3 Non-Negotiables</h2>
+                  <p class="card-desc">Finish these first during your 7:30–11:30 AM deep-work window.</p>
+                </div>
+                <span class="mono fw-600" style="color:var(--sage);">${done}/${total} (${pct}%)</span>
+              </div>
+              <div class="progress-track" style="margin-bottom:16px;"><div class="progress-fill" style="width:${pct}%"></div></div>
+              ${priorities.map(renderTaskCard).join('') || '<p class="text-muted">No top priorities yet.</p>'}
+            </div>
+
+            <div class="spacer-md"></div>
+
+            <div class="card">
+              <div class="card-head">
+                <div>
+                  <h2 class="card-title">Supporting Actions</h2>
+                  <p class="card-desc">Nutrition, accent practice, reading & GPBO touchpoints.</p>
+                </div>
+              </div>
+              ${secondary.map(renderTaskCard).join('') || '<p class="text-muted">All clear.</p>'}
+            </div>
+          </div>
+
+          <div style="display:flex;flex-direction:column;gap:20px;">
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px;">Daily Environment</h3>
+              <p class="card-desc" style="margin-bottom:14px;">Adapts workouts and task load instantaneously.</p>
+              <div style="display:flex;flex-direction:column;gap:10px;">
+                <button class="toggle-chip ${state.suratMode ? 'on active-indigo' : ''}" data-action="toggle-surat">
+                  <span>🚗 ${state.suratMode ? 'Surat Home (No Gym)' : 'Ahmedabad (Gym Access)'}</span>
+                  <span class="switch-dot"></span>
+                </button>
+                <button class="toggle-chip ${state.lowEnergyMode ? 'on active-persimmon' : ''}" data-action="toggle-low-energy">
+                  <span>⚡ Low-Energy Alternatives</span>
+                  <span class="switch-dot"></span>
+                </button>
+              </div>
+            </div>
+
+            <div class="card">
+              <h3 class="card-title" style="margin-bottom:8px;">Protein-First Veg Fuel</h3>
+              <p class="card-desc" style="margin-bottom:12px;">Tap today's meals to stay on your -20 kg recomposition track.</p>
+              <div class="flex-wrap">
+                ${['Gujarati (Protein-first)', 'South Indian', 'Punjabi', 'Veg Asian', 'Veg Mexican'].map(meal => {
+                  const active = state.metrics.todayMeals.includes(meal);
+                  return `<button class="btn btn-sm ${active ? 'btn-primary' : ''}" data-toggle-meal="${escapeHtml(meal)}">${active ? '✓ ' : ''}${escapeHtml(meal)}</button>`;
+                }).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function renderHabits() {
+      const days = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+      document.getElementById('tab-habits').innerHTML = `
+        <div class="topbar">
+          <div>
+            <div class="page-kicker">Compounding Daily Rituals</div>
+            <h1 class="page-title">Habit Trackers</h1>
+            <p class="page-sub">Click any day to mark complete. Habits feed directly into your 12-Week Execution Score.</p>
+          </div>
+          <button class="btn btn-primary" data-action="open-habit-modal">+ Add Habit</button>
+        </div>
+
+        <div class="card">
+          <table class="habit-table">
+            <thead>
+              <tr>
+                <th>Habit & Connected Goal</th>
+                ${days.map(d => `<th>${d}</th>`).join('')}
+                <th>Streak</th>
+                <th></th>
+              </tr>
+            </thead>
+            <tbody>
+              ${state.habits.map((h, hIdx) => {
+                const goal = state.goals.find(g => g.id === h.goalId);
+                const streak = h.days.filter(Boolean).length;
+                return `
+                  <tr class="habit-row">
+                    <td>
+                      <div class="fw-600 text-sm">${escapeHtml(h.name)}</div>
+                      ${goal ? `<div class="text-xs text-muted">↗ ${escapeHtml(goal.area)}</div>` : ''}
+                    </td>
+                    ${h.days.map((checked, dIdx) => `
+                      <td>
+                        <button class="habit-dot ${checked ? 'checked' : ''}" data-toggle-habit="${hIdx}:${dIdx}" aria-label="${escapeHtml(h.name)} ${days[dIdx]}">✓</button>
+                      </td>
+                    `).join('')}
+                    <td><span class="mono badge ${streak >= 5 ? 'badge-sage' : 'badge-gold'}">${streak}/7</span></td>
+                    <td><button class="btn btn-ghost btn-sm" data-delete-habit="${h.id}">✕</button></td>
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function renderProgress() {
+      const score = computeExecutionScore();
+      const totalHabitsChecked = state.habits.reduce((a, h) => a + h.days.filter(Boolean).length, 0);
+      const totalHabitsPossible = state.habits.length * 7 || 1;
+      const habitPct = Math.round((totalHabitsChecked / totalHabitsPossible) * 100);
+
+      document.getElementById('tab-progress').innerHTML = `
+        <div class="topbar">
+          <div>
+            <div class="page-kicker">Dynamic Telemetry & Execution Scores</div>
+            <h1 class="page-title">Progress & Analytics</h1>
+            <p class="page-sub">Live charts connected to your tasks, habits, revenue logs, and weight milestones.</p>
+          </div>
+          <div class="flex-wrap">
+            <span class="badge badge-sage">Live Score: ${score}%</span>
+            <span class="badge badge-indigo">Habit Rate: ${habitPct}%</span>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">12-Week Execution Score Trend</h2>
+                <p class="card-desc">Weeks 1–12 execution vs. the 85% 12-Week Year excellence benchmark.</p>
+              </div>
+            </div>
+            ${buildTrendChartSVG()}
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Clyra Net Profit by Cycle ($250K)</h2>
+                <p class="card-desc">Target (indigo outline) vs. actual logged net profit (solid sage).</p>
+              </div>
+              <button class="btn btn-sm" data-action="open-revenue-modal">+ Log $</button>
+            </div>
+            ${buildRevenueChartSVG()}
+          </div>
+        </div>
+
+        <div class="spacer-md"></div>
+
+        <div class="card">
+          <div class="card-head">
+            <div>
+              <h2 class="card-title">Goal-by-Goal Completion Breakdown</h2>
+              <p class="card-desc">Real-time progress across every life area in your 2027 plan.</p>
+            </div>
+          </div>
+          <div class="grid-2">
+            ${state.goals.map(g => {
+              const pct = computeGoalProgress(g);
+              return `
+                <div style="padding:12px 14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);">
+                  <div class="flex-between">
+                    <span class="fw-600 text-sm">${escapeHtml(g.title)}</span>
+                    <span class="mono text-sm fw-600" style="color:var(--sage);">${pct}%</span>
+                  </div>
+                  <div class="text-xs text-muted" style="margin:3px 0 8px;">${escapeHtml(g.area)}</div>
+                  <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReflect() {
+      const score = computeExecutionScore();
+      document.getElementById('tab-reflect').innerHTML = `
+        <div class="topbar">
+          <div>
+            <div class="page-kicker">Weekly & 12-Week Reviews</div>
+            <h1 class="page-title">Reflect & Course-Correct</h1>
+            <p class="page-sub">15 minutes every Sunday eliminates context-switching for the entire week ahead.</p>
+          </div>
+        </div>
+
+        <div class="grid-12">
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">New Review Entry</h2>
+                <p class="card-desc">Auto-filled with your current ${score}% execution score.</p>
+              </div>
+            </div>
+            <form id="reflectionForm">
+              <div class="grid-2" style="gap:12px;margin-bottom:12px;">
+                <div>
+                  <label class="form-label">Review Type</label>
+                  <select name="type">
+                    <option value="Weekly">Weekly Review (15 min)</option>
+                    <option value="12-Week">12-Week Cycle Review</option>
+                  </select>
+                </div>
+                <div>
+                  <label class="form-label">Period</label>
+                  <input type="text" name="period" value="Cycle ${state.currentCycle} · Week ${state.currentWeek}" required/>
+                </div>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Key Wins (Clyra, Health, Family, Growth)</label>
+                <textarea name="wins" placeholder="What moved the needle this week?" required></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Bottlenecks & Context-Switching Audit</label>
+                <textarea name="bottlenecks" placeholder="Where did focus slip or energy dip?"></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Adjustments (Surat Travel / Low-Energy / Sleep)</label>
+                <textarea name="adjustment" placeholder="One concrete tweak for next week..."></textarea>
+              </div>
+              <div class="form-group">
+                <label class="form-label">Next Period's #1 Non-Negotiable</label>
+                <input type="text" name="nextFocus" placeholder="Single clearest outcome..." required/>
+              </div>
+              <button type="submit" class="btn btn-primary">Save Review</button>
+            </form>
+          </div>
+
+          <div class="card">
+            <div class="card-head">
+              <div>
+                <h2 class="card-title">Reflection Archive</h2>
+                <p class="card-desc">${state.reflections.length} saved review${state.reflections.length === 1 ? '' : 's'}</p>
+              </div>
+            </div>
+            ${state.reflections.map(r => `
+              <div style="padding:14px;border-radius:12px;border:1px solid var(--border);background:var(--bg);margin-bottom:12px;">
+                <div class="flex-between" style="margin-bottom:8px;">
+                  <div class="flex-wrap">
+                    <span class="badge badge-indigo">${escapeHtml(r.type)}</span>
+                    <span class="fw-600 text-sm">${escapeHtml(r.period)}</span>
+                  </div>
+                  <span class="mono badge badge-sage">${r.score}%</span>
+                </div>
+                <p class="text-sm" style="margin-bottom:6px;"><strong>Wins:</strong> ${escapeHtml(r.wins)}</p>
+                ${r.bottlenecks ? `<p class="text-sm text-muted" style="margin-bottom:6px;"><strong>Audit:</strong> ${escapeHtml(r.bottlenecks)}</p>` : ''}
+                ${r.adjustment ? `<p class="text-sm text-muted" style="margin-bottom:6px;"><strong>Tweak:</strong> ${escapeHtml(r.adjustment)}</p>` : ''}
+                <p class="text-sm" style="color:var(--sage);"><strong>Next #1:</strong> ${escapeHtml(r.nextFocus)}</p>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+
+      const form = document.getElementById('reflectionForm');
+      if (form) {
+        form.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const fd = new FormData(form);
+          state.reflections.unshift({
+            id: 'r-' + Date.now(),
+            type: fd.get('type'),
+            period: fd.get('period'),
+            score: computeExecutionScore(),
+            wins: fd.get('wins'),
+            bottlenecks: fd.get('bottlenecks'),
+            adjustment: fd.get('adjustment'),
+            nextFocus: fd.get('nextFocus')
+          });
+          saveState();
+          renderAll();
+        });
+      }
+    }
+
+    function openModal(html) {
+      const bd = document.getElementById('modalBackdrop');
+      document.getElementById('modalBox').innerHTML = html;
+      bd.classList.add('open');
+    }
+
+    function closeModal() {
+      document.getElementById('modalBackdrop').classList.remove('open');
+    }
+
+    function openRevenueModal() {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">Update Clyra Net Profit & Debt</h3>
+        <form id="revForm">
+          <div class="form-group">
+            <label class="form-label">Cumulative 2027 Net Profit (USD)</label>
+            <input type="number" name="net" min="0" step="500" value="${state.metrics.clyraNetUSD}" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Debt Paid Off (%)</label>
+            <input type="number" name="debt" min="0" max="100" value="${state.metrics.debtPaidPct}" required/>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('revForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.metrics.clyraNetUSD = Number(fd.get('net')) || 0;
+        state.metrics.debtPaidPct = Math.min(100, Math.max(0, Number(fd.get('debt')) || 0));
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function openWeightModal() {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">Log Fat Loss Progress</h3>
+        <form id="wtForm">
+          <div class="form-group">
+            <label class="form-label">Total Weight Lost in 2027 (kg, target 20 kg)</label>
+            <input type="number" name="kg" min="0" max="40" step="0.1" value="${state.metrics.weightLostKg}" required/>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('wtForm').onsubmit = (e) => {
+        e.preventDefault();
+        state.metrics.weightLostKg = Number(new FormData(e.target).get('kg')) || 0;
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function openSleepModal() {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">Log Last Night's Sleep</h3>
+        <form id="sleepForm">
+          <div class="form-group">
+            <label class="form-label">Hours Slept (Target: 7.5h)</label>
+            <input type="number" name="hrs" min="3" max="12" step="0.1" value="7.5" required/>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Log Sleep</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('sleepForm').onsubmit = (e) => {
+        e.preventDefault();
+        const h = Number(new FormData(e.target).get('hrs')) || 7.5;
+        state.metrics.sleepLog.shift();
+        state.metrics.sleepLog.push(h);
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function openTaskModal() {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">Add Daily Task</h3>
+        <form id="taskForm">
+          <div class="form-group">
+            <label class="form-label">Standard Day Task</label>
+            <input type="text" name="title" placeholder="e.g., Draft AI Governance proposal for client" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Low-Energy Alternative</label>
+            <input type="text" name="lowEnergy" placeholder="e.g., Outline 3 bullet points of the proposal"/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Connect to Goal</label>
+            <select name="goalId">
+              ${state.goals.map(g => `<option value="${g.id}">${escapeHtml(g.area)} — ${escapeHtml(g.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group" style="display:flex;align-items:center;gap:8px;">
+            <input type="checkbox" name="priority" id="prioChk" style="width:auto;"/>
+            <label for="prioChk" class="text-sm">Mark as Top 3 Daily Priority</label>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Task</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('taskForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.todayTasks.unshift({
+          id: 't-' + Date.now(),
+          title: fd.get('title'),
+          lowEnergy: fd.get('lowEnergy') || '',
+          goalId: fd.get('goalId'),
+          priority: fd.get('priority') === 'on',
+          done: false
+        });
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function openHabitModal() {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">Add New Habit</h3>
+        <form id="habitForm">
+          <div class="form-group">
+            <label class="form-label">Habit Name</label>
+            <input type="text" name="name" placeholder="e.g., 10-min Evening Shutdown" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Connected Goal</label>
+            <select name="goalId">
+              ${state.goals.map(g => `<option value="${g.id}">${escapeHtml(g.area)} — ${escapeHtml(g.title)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Habit</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('habitForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.habits.push({
+          id: 'h-' + Date.now(),
+          name: fd.get('name'),
+          goalId: fd.get('goalId'),
+          days: [false, false, false, false, false, false, false]
+        });
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function openGoalModal(existingGoal = null) {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">${existingGoal ? 'Edit Goal' : 'Add 2027 Goal'}</h3>
+        <form id="goalForm">
+          <div class="form-group">
+            <label class="form-label">Life Area</label>
+            <select name="area">
+              ${state.wheelOfLife.map(w => `<option value="${escapeHtml(w.label)}" ${existingGoal && existingGoal.area === w.label ? 'selected' : ''}>${escapeHtml(w.label)}</option>`).join('')}
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Goal Title</label>
+            <input type="text" name="title" value="${escapeHtml(existingGoal ? existingGoal.title : '')}" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Target Milestone</label>
+            <input type="text" name="targetLabel" value="${escapeHtml(existingGoal ? existingGoal.targetLabel : '')}" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Progress (%)</label>
+            <input type="number" name="progress" min="0" max="100" value="${existingGoal ? existingGoal.progress : 0}"/>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Goal</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('goalForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        if (existingGoal) {
+          existingGoal.area = fd.get('area');
+          existingGoal.title = fd.get('title');
+          existingGoal.targetLabel = fd.get('targetLabel');
+          existingGoal.progress = Number(fd.get('progress')) || 0;
+        } else {
+          state.goals.push({
+            id: 'g-' + Date.now(),
+            area: fd.get('area'),
+            title: fd.get('title'),
+            targetLabel: fd.get('targetLabel'),
+            progress: Number(fd.get('progress')) || 0,
+            cycle: state.currentCycle,
+            widgetType: 'custom'
+          });
+        }
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function openBookModal() {
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">Add Book to 2027 Shelf</h3>
+        <form id="bookForm">
+          <div class="form-group">
+            <label class="form-label">Book Title</label>
+            <input type="text" name="title" placeholder="e.g., The Whole-Brain Child" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Category</label>
+            <select name="category">
+              <option>Fatherhood</option>
+              <option>Business Growth</option>
+              <option>Personal Growth</option>
+              <option>AI Governance</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Total Pages</label>
+            <input type="number" name="total" min="20" value="250" required/>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add Book</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('bookForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        state.readingList.push({
+          id: 'b-' + Date.now(),
+          title: fd.get('title'),
+          category: fd.get('category'),
+          pages: 0,
+          total: Number(fd.get('total')) || 250,
+          done: false
+        });
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function openMilestoneModal() {
+      const activeC = state.cycles.find(c => c.num === state.currentCycle) || state.cycles[0];
+      openModal(`
+        <h3 class="card-title" style="margin-bottom:12px;">Add Milestone to Cycle ${activeC.num}</h3>
+        <form id="msForm">
+          <div class="form-group">
+            <label class="form-label">Month (e.g., Jan, Feb, Mar)</label>
+            <input type="text" name="month" value="Jan" required/>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Milestone Description</label>
+            <input type="text" name="text" placeholder="Concrete deliverable or target..." required/>
+          </div>
+          <div class="flex-between" style="margin-top:16px;">
+            <button type="button" class="btn" onclick="closeModal()">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add</button>
+          </div>
+        </form>
+      `);
+      document.getElementById('msForm').onsubmit = (e) => {
+        e.preventDefault();
+        const fd = new FormData(e.target);
+        activeC.milestones.push({ id: 'm-' + Date.now(), month: fd.get('month'), text: fd.get('text'), done: false });
+        closeModal(); saveState(); renderAll();
+      };
+    }
+
+    function syncChrome() {
+      document.documentElement.setAttribute('data-theme', state.theme);
+      document.querySelectorAll('[data-tab]').forEach(btn => {
+        btn.classList.toggle('active', btn.dataset.tab === state.activeTab);
+      });
+      document.querySelectorAll('.tab-panel').forEach(p => {
+        p.classList.toggle('active', p.id === 'tab-' + state.activeTab);
+      });
+
+      const leBtn = document.getElementById('toggleLowEnergy');
+      leBtn.classList.toggle('on', state.lowEnergyMode);
+      leBtn.classList.toggle('active-persimmon', state.lowEnergyMode);
+
+      const sBtn = document.getElementById('toggleSurat');
+      sBtn.classList.toggle('on', state.suratMode);
+      sBtn.classList.toggle('active-indigo', state.suratMode);
+    }
+
+    function renderAll() {
+      syncChrome();
+      renderOverview();
+      renderGoals();
+      renderPlanner();
+      renderToday();
+      renderHabits();
+      renderProgress();
+      renderReflect();
+    }
+
+    function switchTab(tab) {
+      state.activeTab = tab;
+      saveState(true);
+      syncChrome();
+      if (typeof window.scrollTo === 'function') window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.addEventListener('click', (e) => {
+      const target = e.target.closest('[data-tab],[data-jump],[data-subtab],[data-action],[data-toggle-task],[data-delete-task],[data-toggle-habit],[data-delete-habit],[data-toggle-milestone],[data-set-cycle],[data-toggle-week],[data-goal-filter],[data-edit-goal],[data-delete-goal],[data-edit-priority],[data-toggle-accent],[data-add-pages],[data-toggle-meal]');
+      if (!target) return;
+
+      if (target.dataset.tab) return switchTab(target.dataset.tab);
+      if (target.dataset.jump) return switchTab(target.dataset.jump);
+      if (target.dataset.subtab) { state.plannerSubtab = target.dataset.subtab; saveState(true); return renderPlanner(); }
+
+      if (target.dataset.action === 'open-revenue-modal') return openRevenueModal();
+      if (target.dataset.action === 'open-weight-modal') return openWeightModal();
+      if (target.dataset.action === 'open-sleep-modal') return openSleepModal();
+      if (target.dataset.action === 'open-task-modal') return openTaskModal();
+      if (target.dataset.action === 'open-habit-modal') return openHabitModal();
+      if (target.dataset.action === 'open-new-goal-modal') return openGoalModal();
+      if (target.dataset.action === 'open-book-modal') return openBookModal();
+      if (target.dataset.action === 'open-milestone-modal') return openMilestoneModal();
+      if (target.dataset.action === 'toggle-low-energy') { state.lowEnergyMode = !state.lowEnergyMode; saveState(); return renderAll(); }
+      if (target.dataset.action === 'toggle-surat') { state.suratMode = !state.suratMode; saveState(); return renderAll(); }
+      if (target.dataset.action === 'inc-accent-clip') { state.metrics.accentClipsRecorded = Math.min(52, state.metrics.accentClipsRecorded + 1); saveState(); return renderAll(); }
+
+      if (target.dataset.toggleTask) {
+        const t = state.todayTasks.find(x => x.id === target.dataset.toggleTask);
+        if (t) { t.done = !t.done; saveState(); renderAll(); }
+      }
+      if (target.dataset.deleteTask) {
+        state.todayTasks = state.todayTasks.filter(x => x.id !== target.dataset.deleteTask);
+        saveState(); renderAll();
+      }
+      if (target.dataset.toggleHabit) {
+        const [hIdx, dIdx] = target.dataset.toggleHabit.split(':').map(Number);
+        state.habits[hIdx].days[dIdx] = !state.habits[hIdx].days[dIdx];
+        saveState(); renderAll();
+      }
+      if (target.dataset.deleteHabit) {
+        state.habits = state.habits.filter(h => h.id !== target.dataset.deleteHabit);
+        saveState(); renderAll();
+      }
+      if (target.dataset.toggleMilestone) {
+        const [cNum, mId] = target.dataset.toggleMilestone.split(':');
+        const cyc = state.cycles.find(c => c.num === Number(cNum));
+        const ms = cyc && cyc.milestones.find(m => m.id === mId);
+        if (ms) { ms.done = !ms.done; saveState(); renderAll(); }
+      }
+      if (target.dataset.setCycle) {
+        state.currentCycle = Number(target.dataset.setCycle);
+        saveState(); renderAll();
+      }
+      if (target.dataset.toggleWeek !== undefined) {
+        const idx = Number(target.dataset.toggleWeek);
+        state.weeklyPlan[idx].done = !state.weeklyPlan[idx].done;
+        saveState(); renderAll();
+      }
+      if (target.dataset.goalFilter) {
+        state.goalFilter = target.dataset.goalFilter;
+        saveState(true); renderGoals();
+      }
+      if (target.dataset.editGoal) {
+        const g = state.goals.find(x => x.id === target.dataset.editGoal);
+        if (g) openGoalModal(g);
+      }
+      if (target.dataset.deleteGoal) {
+        state.goals = state.goals.filter(x => x.id !== target.dataset.deleteGoal);
+        saveState(); renderAll();
+      }
+      if (target.dataset.editPriority) {
+        const p = state.topPriorities.find(x => x.id === target.dataset.editPriority);
+        if (p) {
+          openModal(`
+            <h3 class="card-title" style="margin-bottom:12px;">Edit Priority</h3>
+            <form id="prioEditForm">
+              <div class="form-group"><label class="form-label">Title</label><input type="text" name="title" value="${escapeHtml(p.title)}" required/></div>
+              <div class="form-group"><label class="form-label">Subtitle</label><input type="text" name="subtitle" value="${escapeHtml(p.subtitle)}"/></div>
+              <div class="flex-between" style="margin-top:16px;"><button type="button" class="btn" onclick="closeModal()">Cancel</button><button type="submit" class="btn btn-primary">Save</button></div>
+            </form>
+          `);
+          document.getElementById('prioEditForm').onsubmit = (ev) => {
+            ev.preventDefault();
+            const fd = new FormData(ev.target);
+            p.title = fd.get('title'); p.subtitle = fd.get('subtitle');
+            closeModal(); saveState(); renderAll();
+          };
+        }
+      }
+      if (target.dataset.toggleAccent) {
+        const m = state.accentMilestones.find(x => x.id === target.dataset.toggleAccent);
+        if (m) { m.done = !m.done; saveState(); renderAll(); }
+      }
+      if (target.dataset.addPages) {
+        const b = state.readingList.find(x => x.id === target.dataset.addPages);
+        if (b) {
+          b.pages = Math.min(b.total, b.pages + 20);
+          if (b.pages >= b.total && !b.done) { b.done = true; state.metrics.booksRead += 1; }
+          saveState(); renderAll();
+        }
+      }
+      if (target.dataset.toggleMeal) {
+        const m = target.dataset.toggleMeal;
+        if (state.metrics.todayMeals.includes(m)) {
+          state.metrics.todayMeals = state.metrics.todayMeals.filter(x => x !== m);
+        } else {
+          state.metrics.todayMeals.push(m);
+        }
+        saveState(); renderToday();
+      }
+    });
+
+    document.addEventListener('input', (e) => {
+      if (e.target.dataset.wheelIdx !== undefined) {
+        const idx = Number(e.target.dataset.wheelIdx);
+        state.wheelOfLife[idx].current = Number(e.target.value);
+        saveState(true);
+        const svgBox = document.getElementById('wheelSvgContainer');
+        if (svgBox) svgBox.innerHTML = buildWheelSVG();
+        const valEl = document.querySelector(`[data-wheel-val="${idx}"]`);
+        if (valEl) valEl.textContent = state.wheelOfLife[idx].current;
+      }
+    });
+
+    document.getElementById('modalBackdrop').addEventListener('click', (e) => {
+      if (e.target.id === 'modalBackdrop') closeModal();
+    });
+
+    document.getElementById('toggleLowEnergy').onclick = () => { state.lowEnergyMode = !state.lowEnergyMode; saveState(); renderAll(); };
+    document.getElementById('toggleSurat').onclick = () => { state.suratMode = !state.suratMode; saveState(); renderAll(); };
+    document.getElementById('mobileLowEnergyBtn').onclick = () => { state.lowEnergyMode = !state.lowEnergyMode; saveState(); renderAll(); };
+    document.getElementById('mobileSuratBtn').onclick = () => { state.suratMode = !state.suratMode; saveState(); renderAll(); };
+
+    const toggleTheme = () => {
+      state.theme = state.theme === 'light' ? 'dark' : 'light';
+      saveState();
+      syncChrome();
+    };
+    document.getElementById('themeToggleBtn').onclick = toggleTheme;
+    document.getElementById('mobileThemeBtn').onclick = toggleTheme;
+
+    document.getElementById('exportDataBtn').onclick = () => {
+      const blob = new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'sanket-2027-planner-backup.json';
+      a.click();
+      showToast('Backup JSON downloaded');
+    };
+
+    document.getElementById('resetDataBtn').onclick = () => {
+      if (confirm('Reset all edits back to your approved 2027 baseline plan?')) {
+        state = cloneObj(DEFAULT_STATE);
+        saveState();
+        renderAll();
+      }
+    };
+
+    renderAll();
+  </script>
+</body>
+</html>
