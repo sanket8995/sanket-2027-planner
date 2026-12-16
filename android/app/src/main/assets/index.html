@@ -644,6 +644,14 @@
     .text-xs { font-size: 0.74rem; }
     .fw-600 { font-weight: 600; }
   </style>
+  <meta name="theme-color" content="#52735B" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="2027 Plan" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" href="./icon-192.png" />
 </head>
 <body>
   <header class="mobile-header">
@@ -777,7 +785,7 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const STORAGE_KEY = 'sanket_2027_kyoto_planner_v1';
+    const STORAGE_KEY = 'sanket_2027_kyoto_planner_v2';
 
     const DEFAULT_STATE = {
       theme: 'light',
@@ -1017,15 +1025,71 @@
 
       todayTasks: [
         {
-          id: 't1',
-          title: '90-min deep work: Clyra AI Governance offer & 10 North American B2B outreaches',
-          lowEnergy: '25-min single-priority sprint: send 3 warm follow-ups or advance 1 active proposal',
+          id: 'clyra-1',
+          category: 'clyra',
+          title: 'Review 10 AM AI Projects sheet & shortlist top 3–5 AI Governance / Safety / Policy leads & RFPs',
+          lowEnergy: 'Scan top 2 new AI Governance postings and star 1 to pitch',
           goalId: 'g-clyra',
           priority: true,
           done: false
         },
         {
+          id: 'clyra-2',
+          category: 'clyra',
+          title: 'Send 10 personalized North American B2B outreaches (Verified Leads + LinkedIn)',
+          lowEnergy: 'Send 3 warm follow-ups to existing North American prospects',
+          goalId: 'g-clyra',
+          priority: true,
+          done: false
+        },
+        {
+          id: 'clyra-3',
+          category: 'clyra',
+          title: 'Draft or advance 1 Clyra AI Governance / Safety / Policy proposal (NIST AI RMF / ISO 42001)',
+          lowEnergy: 'Outline 3 scope bullets or fill client header for 1 active proposal',
+          goalId: 'g-clyra',
+          priority: true,
+          done: false
+        },
+        {
+          id: 'clyra-4',
+          category: 'clyra',
+          title: 'Follow up on warm replies, discovery calls & update Clyra pipeline CRM',
+          lowEnergy: 'Reply to 1 warm lead or confirm next discovery call slot',
+          goalId: 'g-clyra',
+          priority: false,
+          done: false
+        },
+        {
+          id: 'clyra-5',
+          category: 'clyra',
+          title: 'Create or publish 1 Personal Brand + Clyra thought-leadership post (lead gen)',
+          lowEnergy: 'Write 1 thoughtful LinkedIn comment or 3-line post hook',
+          goalId: 'g-clyra',
+          priority: false,
+          done: false
+        },
+        {
+          id: 'clyra-6',
+          category: 'clyra',
+          title: '60–90 min deep work on Clyra client delivery, AI Governance offer & case studies',
+          lowEnergy: 'Run one 25-min single-priority sprint on an active deliverable',
+          goalId: 'g-clyra',
+          priority: false,
+          done: false
+        },
+        {
+          id: 'clyra-7',
+          category: 'clyra',
+          title: 'Prep & log GPBO B2B referral touchpoints for Clyra Solutions (Thu / Alt Wed)',
+          lowEnergy: 'Message 1 GPBO connection to stay top-of-mind',
+          goalId: 'g-gpbo',
+          priority: false,
+          done: false
+        },
+        {
           id: 't2',
+          category: 'personal',
           title: '5-min morning Top-3 lock-in (zero side-venture switching)',
           lowEnergy: 'Write 1 non-negotiable task for today and ignore everything else',
           goalId: 'g-focus',
@@ -1034,6 +1098,7 @@
         },
         {
           id: 't3',
+          category: 'personal',
           title: '45-min Strength Training (Ahmedabad Gym)',
           suratTitle: '35-min Bodyweight & Resistance Band Circuit (Surat Home)',
           lowEnergy: '15-min brisk walk or 3 sets of pushups, squats & planks at home',
@@ -1043,6 +1108,7 @@
         },
         {
           id: 't4',
+          category: 'personal',
           title: 'Hit protein-first vegetarian meals (Gujarati / South Indian / Punjabi)',
           lowEnergy: 'Ensure a high-protein anchor at dinner (paneer/tofu/dal/whey)',
           goalId: 'g-health',
@@ -1051,17 +1117,10 @@
         },
         {
           id: 't5',
+          category: 'personal',
           title: '15-min American English accent shadowing + 20 pages fatherhood/business reading',
           lowEnergy: 'Listen to 15 min of an American podcast/audiobook during drive or walk',
           goalId: 'g-growth',
-          priority: false,
-          done: false
-        },
-        {
-          id: 't6',
-          title: 'Prepare 2 warm referral asks for Thursday GPBO meeting',
-          lowEnergy: 'Message 1 GPBO connection to check in',
-          goalId: 'g-gpbo',
           priority: false,
           done: false
         }
@@ -1743,8 +1802,10 @@
       const done = state.todayTasks.filter(t => t.done).length;
       const total = state.todayTasks.length || 1;
       const pct = Math.round((done / total) * 100);
-      const priorities = state.todayTasks.filter(t => t.priority);
-      const secondary = state.todayTasks.filter(t => !t.priority);
+      const clyraTasks = state.todayTasks.filter(t => t.category === 'clyra' || t.goalId === 'g-clyra' || t.goalId === 'g-finance');
+      const otherTasks = state.todayTasks.filter(t => !(t.category === 'clyra' || t.goalId === 'g-clyra' || t.goalId === 'g-finance'));
+      const clyraDone = clyraTasks.filter(t => t.done).length;
+      const clyraPct = Math.round((clyraDone / (clyraTasks.length || 1)) * 100);
 
       const renderTaskCard = (t) => {
         const goal = state.goals.find(g => g.id === t.goalId);
@@ -1782,16 +1843,20 @@
 
         <div class="grid-12">
           <div>
-            <div class="card">
+            <div class="card" style="border-color:var(--sage);">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Daily Top 3 Non-Negotiables</h2>
-                  <p class="card-desc">Finish these first during your 7:30–11:30 AM deep-work window.</p>
+                  <span class="badge badge-sage" style="margin-bottom:6px;">Primary Revenue Engine</span>
+                  <h2 class="card-title">Clyra Solutions — Daily Tasks</h2>
+                  <p class="card-desc">Lead gen, proposals, personal brand & delivery toward $250K+ net profit.</p>
                 </div>
-                <span class="mono fw-600" style="color:var(--sage);">${done}/${total} (${pct}%)</span>
+                <div style="text-align:right;">
+                  <div class="mono fw-600" style="color:var(--sage);">${clyraDone}/${clyraTasks.length} (${clyraPct}%)</div>
+                  <button class="btn btn-sm" style="margin-top:6px;" data-action="open-clyra-task-modal">+ Clyra Task</button>
+                </div>
               </div>
-              <div class="progress-track" style="margin-bottom:16px;"><div class="progress-fill" style="width:${pct}%"></div></div>
-              ${priorities.map(renderTaskCard).join('') || '<p class="text-muted">No top priorities yet.</p>'}
+              <div class="progress-track" style="margin-bottom:16px;"><div class="progress-fill" style="width:${clyraPct}%"></div></div>
+              ${clyraTasks.map(renderTaskCard).join('') || '<p class="text-muted">No Clyra tasks yet.</p>'}
             </div>
 
             <div class="spacer-md"></div>
@@ -1799,11 +1864,11 @@
             <div class="card">
               <div class="card-head">
                 <div>
-                  <h2 class="card-title">Supporting Actions</h2>
-                  <p class="card-desc">Nutrition, accent practice, reading & GPBO touchpoints.</p>
+                  <h2 class="card-title">Health, Focus & Personal Growth</h2>
+                  <p class="card-desc">Strength, protein-first nutrition, American accent & fatherhood reading (${done}/${total} total today).</p>
                 </div>
               </div>
-              ${secondary.map(renderTaskCard).join('') || '<p class="text-muted">All clear.</p>'}
+              ${otherTasks.map(renderTaskCard).join('') || '<p class="text-muted">All clear.</p>'}
             </div>
           </div>
 
@@ -2137,9 +2202,9 @@
       };
     }
 
-    function openTaskModal() {
+    function openTaskModal(defaultClyra = false) {
       openModal(`
-        <h3 class="card-title" style="margin-bottom:12px;">Add Daily Task</h3>
+        <h3 class="card-title" style="margin-bottom:12px;">${defaultClyra ? 'Add Clyra Solutions Daily Task' : 'Add Daily Task'}</h3>
         <form id="taskForm">
           <div class="form-group">
             <label class="form-label">Standard Day Task</label>
@@ -2173,6 +2238,7 @@
           title: fd.get('title'),
           lowEnergy: fd.get('lowEnergy') || '',
           goalId: fd.get('goalId'),
+          category: (defaultClyra || fd.get('goalId') === 'g-clyra' || fd.get('goalId') === 'g-finance') ? 'clyra' : 'personal',
           priority: fd.get('priority') === 'on',
           done: false
         });
@@ -2380,7 +2446,8 @@
       if (target.dataset.action === 'open-revenue-modal') return openRevenueModal();
       if (target.dataset.action === 'open-weight-modal') return openWeightModal();
       if (target.dataset.action === 'open-sleep-modal') return openSleepModal();
-      if (target.dataset.action === 'open-task-modal') return openTaskModal();
+      if (target.dataset.action === 'open-task-modal') return openTaskModal(false);
+      if (target.dataset.action === 'open-clyra-task-modal') return openTaskModal(true);
       if (target.dataset.action === 'open-habit-modal') return openHabitModal();
       if (target.dataset.action === 'open-new-goal-modal') return openGoalModal();
       if (target.dataset.action === 'open-book-modal') return openBookModal();
@@ -2522,6 +2589,30 @@
     };
 
     renderAll();
+
+    // Register offline Service Worker & Android Install Prompt
+    if ('serviceWorker' in navigator && location.protocol.startsWith('http')) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('./sw.js').catch(() => {});
+      });
+    }
+    let deferredInstallPrompt = null;
+    window.addEventListener('beforeinstallprompt', (e) => {
+      e.preventDefault();
+      deferredInstallPrompt = e;
+      const bar = document.createElement('button');
+      bar.textContent = '📲 Install 2027 App on Android';
+      bar.className = 'btn btn-primary';
+      bar.style.cssText = 'position:fixed;bottom:74px;right:16px;z-index:95;box-shadow:0 8px 24px rgba(0,0,0,0.22);border-radius:999px;padding:10px 16px;';
+      bar.onclick = async () => {
+        if (!deferredInstallPrompt) return;
+        deferredInstallPrompt.prompt();
+        await deferredInstallPrompt.userChoice;
+        deferredInstallPrompt = null;
+        bar.remove();
+      };
+      document.body.appendChild(bar);
+    });
   </script>
 </body>
 </html>
